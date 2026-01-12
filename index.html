@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ENG-ABRAHIAM MOHAMED</title><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css">
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <link rel="stylesheet" href="cod/22.css">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+<body>
+<section id="admin-panel" class="py-5 bg-dark text-white" style="display: none; min-height: 100vh; direction: rtl;">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-4 border-bottom pb-3">
+            <h2 class="fw-bold text-warning">لوحة إدارة الطلاب | <span class="text-white">Admin Dashboard</span></h2>
+            <button class="btn btn-danger btn-sm" onclick="logout()">تسجيل خروج</button>
+        </div>
+
+        <div class="table-responsive bg-white rounded-3 p-3">
+            <table class="table table-hover align-middle">
+                <thead class="table-primary">
+                    <tr>
+                        <th>اسم الطالب</th>
+                        <th>رقم الواتساب</th>
+                        <th>الكورس المختار</th>
+                        <th>تاريخ التسجيل</th>
+                        <th>إجراءات</th>
+                    </tr>
+                </thead>
+                <tbody id="studentsTableBody" class="text-dark">
+                    </tbody>
+            </table>
+        </div>
+        
+        <div id="noDataMessage" class="text-center mt-4 text-muted" style="display: none;">
+            لا يوجد طلاب مسجلين حتى الآن.
+        </div>
+    </div>
+</section>
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="#">
+            <span class="text-primary">ENG</span> ACADEMY
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navMenu">
+            <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link" href="cod/brofile my/index.html">البروفايل - Profile</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="cod/كورسات.html" class="btn btn-warning btn-lg rounded-pill px-5 shadow">الكورسات - Courses</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="cod/تواصل.html">التواصل - Contact Us</a>
+                </li>
+            </ul>
+
+            <div class="d-flex gap-2">
+                <button class="btn btn-primary btn-sm px-3" onclick="showStudentReg()">
+                    <i class="bi bi-person-plus"></i> تسجيل طالب - Join Us
+                </button>
+                
+                <button class="btn btn-outline-light btn-sm px-3" onclick="checkAdmin()">
+                    <i class="bi bi-lock"></i> دخول المهندس - Admin
+                </button>
+            </div>
+        </div>
+    </div>
+</nav>
+<section id="profile" class="py-5 bg-light border-bottom">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-4 text-center mb-4 mb-lg-0">
+                <div class="position-relative d-inline-block">
+                    <img src="cod/2.jpeg" alt="Engineer" class="img-fluid rounded-circle shadow-lg border border-5 border-white" style="width: 280px; height: 280px; object-fit: cover;">
+                    <div class="position-absolute bottom-0 end-0 bg-primary text-white p-2 rounded-circle">
+                        <i class="bi bi-patch-check-fill"></i>
+                    </div>
+                </div>
+            </div>
+<div class="col-lg-8 text-center text-lg-end">
+    <h6 class="text-primary fw-bold text-uppercase mb-2">Welcome to Abrahim Mohammed Academy</h6>
+    
+    <h1 class="display-4 fw-bold mb-3">المهندس: إبراهيم محمد</h1>
+    <h4 class="text-secondary mb-4">Front-End Developer & IT Instructor</h4>
+    
+    <p class="lead text-muted mb-5" style="line-height: 1.8;">
+        أنا هنا لأكون دليلك في عالم التكنولوجيا. سواء كنت تبدأ من الصفر في <strong>أساسيات الحاسب</strong>، 
+        أو تطمح لاحتراف <strong>برمجة المواقع (Front-End)</strong>، أو تريد إتقان <strong>برامج الأوفيس</strong> للعمل المكتبي. 
+        هدفي هو تحويل المفاهيم المعقدة إلى مهارات بسيطة وعملية تساعدك في بناء مستقبلك المهني.
+        <br>
+    </p>    
+
+    <div class="d-flex gap-3 justify-content-center justify-content-lg-start">
+        <a href="cod/تواصل.html" class="btn btn-primary btn-lg px-4 shadow-sm">ابدأ التعلم الآن</a>
+        <a href="https://wa.me/201068061560" class="btn btn-outline-success btn-lg px-4">
+            استفسر عبر الواتساب <i class="bi bi-whatsapp"></i>
+        </a>
+    </div>
+</div>
+                <div class="d-flex justify-content-center justify-content-lg-start gap-3">
+                    <a href="https://github.com/abrahiam66" class="btn btn-dark rounded-circle"><i class="bi bi-github"></i></a>
+                    <a href="https://www.linkedin.com/in/eng-abrahiam-mohamad-b29969276?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app" class="btn btn-primary rounded-circle"><i class="bi bi-linkedin"></i></a>
+                    <a href="https://wa.me/201068061560" class="btn btn-success rounded-circle"><i class="bi bi-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<div class="container text-center">
+    <div class="row g-2 justify-content-center"> <div class="col-6">
+            <div class="card h-100 border-0 shadow-sm p-2">
+                <div class="mb-2">
+                    <img src="cod/2.jpeg" alt="إبراهيم" class="mm">
+                </div>
+                <h6 class="fw-bold mb-1">ENG-Abrahiam Mohamed</h6>
+                <small class="text-muted d-block mb-2">Front-End Dev</small>
+                
+                <div class="d-flex justify-content-center gap-1">
+                    <a href="https://wa.me/201068061560" class="btn btn-sm btn-success rounded-circle p-1" style="width: 30px;"><i class="bi bi-whatsapp"></i></a>
+                    <a href="https://www.facebook.com/share/1CZm76LAHR/?mibextid=wwXIfr" class="btn btn-sm btn-primary rounded-circle p-1" style="width: 30px;"><i class="bi bi-facebook"></i></a>
+                    <a href="cod/brofile my/index.html" class="btn btn-sm btn-info text-white rounded-circle p-1" style="width: 30px;"><i class="bi bi-globe"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-6">
+            <div class="card h-100 border-0 shadow-sm p-2">
+                <div class="mb-2">
+                    <img src="cod/web   aya/1.jpeg" alt="آية" class="mm">
+                </div>
+                <h6 class="fw-bold mb-1">ENG-Aya Hassan</h6>
+                <small class="text-muted d-block mb-2">IT Instructor</small>
+                
+                <div class="d-flex justify-content-center gap-1">
+                    <a href="https://wa.me/201282512396" class="btn btn-sm btn-success rounded-circle p-1" style="width: 30px;"><i class="bi bi-whatsapp"></i></a>
+                    <a href="https://www.facebook.com/share/1ArpsHAgdu/" class="btn btn-sm btn-primary rounded-circle p-1" style="width: 30px;"><i class="bi bi-facebook"></i></a>
+                    <a href="cod/web   aya/index.html" class="btn btn-sm btn-info text-white rounded-circle p-1" style="width: 30px;"><i class="bi bi-globe"></i></a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+<script>// الرسالة تظهر بمجرد تحميل الصفحة
+window.onload = function() {
+    Swal.fire({
+        title: 'أهلاً بك في أكاديمية الهندسة!',
+        text: 'من فضلك اختر نوع التخصص من الأزرار لمشاهدة المسارات التعليمية المتاحة.',
+        icon: 'info',
+        confirmButtonText: 'فهمت',
+        confirmButtonColor: '#1a237e', // نفس لون الثيم بتاعك
+        timer: 5000 // الرسالة تقفل لوحدها بعد 5 ثواني
+    });
+};
+window.onload = function() {
+    alert("أهلاً بك! يرجى الضغط على أزرار التخصصات لمشاهدة الكورسات المتاحة.");
+}
+
+
+let hasShownAlert = false;
+
+window.onscroll = function() {
+    let section = document.getElementById('smart-filter');
+    if (section) {
+        let position = section.getBoundingClientRect();
+        
+        // إذا أصبح السكشن مرئياً في الشاشة
+        if(position.top < window.innerHeight && !hasShownAlert) {
+            Swal.fire({
+                title: 'نصيحة ذكية',
+                text: 'اضغط على الأزرار (أوفيس / برمجة) لتصفية الكورسات حسب اهتمامك.',
+                icon: 'lightbulb',
+                confirmButtonText: 'تمام'
+            });
+            hasShownAlert = true; // عشان تظهر مرة واحدة بس
+        }
+    }
+};;
+</script>
+<section id="smart-filter" class="py-5 bg-light" dir="rtl">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">تصفح المسارات التعليمية</h2>
+            <p class="text-muted">اضغط على نوع التخصص لإظهار المحتوى الخاص به</p>
+            
+            <div class="filter-buttons mt-4 d-flex justify-content-center gap-2 flex-wrap">
+                <button class="btn btn-dark px-4 active" onclick="filterSelection('all')" class="btn btn-filter active" onclick="filterSelection('all')">الكل - All</button>
+                <button class="btn btn-outline-primary px-4" onclick="filterSelection('office')">برامج الأوفيس </button>
+                <button class="btn btn-outline-success px-4" onclick="filterSelection('prog')">لغات البرمجة & AI</button>
+            </div>
+        </div>
+
+        <div class="row g-4 overflow-hidden">
+            <div class="col-md-4 filter-card office" data-aos="zoom-in">
+                <div class="card h-100 shadow-sm border-0">
+                    <div class="card-body text-center">
+                        <i class="bi bi-file-earmark-word text-primary display-5"></i>
+                        <h5 class="fw-bold mt-3">MS Word</h5>
+                        <p class="small text-muted">كتابة المستندات وتنسيق التقارير والكتب.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 filter-card office" data-aos="zoom-in">
+                <div class="card h-100 shadow-sm border-0">
+                    <div class="card-body text-center">
+                        <i class="bi bi-file-earmark-excel text-success display-5"></i>
+                        <h5 class="fw-bold mt-3">MS Excel</h5>
+                        <p class="small text-muted">الجداول الحسابية المتقدمة وتحليل البيانات.</p>
+                    </div>
+                </div>
+            </div>
+<div class="col-md-4 filter-card office" data-aos="zoom-in">
+    <div class="card h-100 shadow-sm border-0 border-bottom border-warning border-4">
+        <div class="card-body text-center">
+            <i class="bi bi-database-fill-gear text-warning display-5"></i>
+            <h5 class="fw-bold mt-3">MS Access</h5>
+            <p class="small text-muted">
+                تصميم وإدارة قواعد البيانات الرقمية، وإنشاء التقارير والنماذج المتقدمة للمشاريع والمخازن.
+            </p>
+            <span class="badge bg-light text-dark border">قواعد بيانات - Database</span>
+        </div>
+    </div>
+</div>
+            <div class="col-md-4 filter-card office" data-aos="zoom-in">
+                <div class="card h-100 shadow-sm border-0">
+                    <div class="card-body text-center">
+                        <i class="bi bi-file-earmark-slides text-danger display-5"></i>
+                        <h5 class="fw-bold mt-3">MS PowerPoint</h5>
+                        <p class="small text-muted">تصميم العروض التقديمية الاحترافية بالأنيميشن.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 filter-card prog" data-aos="zoom-in">
+                <div class="card h-100 shadow-sm border-0">
+                    <div class="card-body text-center">
+                        <i class="bi bi-code-square text-warning display-5"></i>
+                        <h5 class="fw-bold mt-3">HTML & CSS & JS</h5>
+                        <p class="small text-muted">بناء واجهة الموقع وتصميمها وإضافة التفاعل.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 filter-card prog" data-aos="zoom-in">
+                <div class="card h-100 shadow-sm border-0">
+                    <div class="card-body text-center">
+                        <i class="bi bi-database-fill text-dark display-5"></i>
+                        <h5 class="fw-bold mt-3">PHP & SQL</h5>
+                        <p class="small text-muted">ربط المواقع بقواعد البيانات وبرمجة السيرفر.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 filter-card prog" data-aos="zoom-in">
+                <div class="card h-100 shadow-sm border-0 bg-dark text-white">
+                    <div class="card-body text-center">
+                        <i class="bi bi-robot text-warning display-5"></i>
+                        <h5 class="fw-bold mt-3">AI in Programming</h5>
+                        <p class="small text-light text-opacity-75">توظيف الذكاء الاصطناعي لتسريع بناء الأكواد.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<script>// تشغيل الفلترة على "الكل" بمجرد تحميل الصفحة
+window.onload = function() {
+    filterSelection('all');
+};
+
+function filterSelection(c) {
+    var x, i;
+    x = document.getElementsByClassName("filter-card");
+    
+    // إذا كان الاختيار "الكل" أظهر جميع العناصر
+    if (c == "all") c = "";
+    
+    for (i = 0; i < x.length; i++) {
+        // إزالة كلاس الشو (الإظهار)
+        x[i].classList.remove("show");
+        // إضافة كلاس الإظهار إذا كان العنصر يطابق الاختيار أو إذا كان الاختيار "الكل"
+        if (x[i].className.indexOf(c) > -1) {
+            x[i].classList.add("show");
+        }
+    }
+    
+    // تحديث شكل الأزرار (إضافة كلاس active للزر المختار)
+    var btnContainer = document.querySelector(".filter-buttons");
+    var btns = btnContainer.getElementsByClassName("btn-filter");
+    for (var i = 0; i < btns.length; i++) {
+        btns[i].addEventListener("click", function() {
+            var current = document.getElementsByClassName("active");
+            if (current.length > 0) { 
+                current[0].className = current[0].className.replace(" active", "");
+            }
+            this.className += " active";
+        });
+    }
+}</script>
+<section id="our-books" class="py-5" style="background-color: #ffffff; direction: rtl; text-align: right; border-top: 2px solid #eee;">
+    <div class="container">
+        <div class="row align-items-center">
+            
+            <div class="col-lg-7 mb-4">
+                <h2 style="color: #1a237e; font-weight: bold; margin-bottom: 20px;">
+                    📚 نعمل من خلال <span style="color: #0d6efd;">كتبنا ومناهجنا الخاصة</span>
+                </h2>
+                
+                <p style="color: #333; font-size: 1.1rem; line-height: 1.8; margin-bottom: 25px;">
+                    مع  **المهندس إبراهيم محمد**، نؤمن بأن التعليم المنظم يحتاج إلى مرجع قوي. لذلك، قمنا بتأليف حقائب تدريبية حصرية لكل مسار، تضمن للطالب الحصول على المعلومة من مصدر موثوق وشامل.
+                </p>
+                
+                <div style="background-color: #f8f9fa; padding: 20px; border-right: 5px solid #0d6efd; border-radius: 5px;">
+                    <ul style="list-style: none; padding: 0; margin: 0; color: #222;">
+                        <li style="margin-bottom: 15px;">
+                            <strong style="color: #0d6efd;">✔ كتب البرمجة:</strong> تشمل شرح لغات HTML, CSS, JS مع مشاريع تطبيقية لكل فصل.
+                        </li>
+                        <li style="margin-bottom: 15px;">
+                            <strong style="color: #0d6efd;">✔ مناهج الأوفيس:</strong> شرح مصور لبرامج Word, Excel, Access, PowerPoint بأسلوب السهل الممتنع.
+                        </li>
+                        <li style="margin-bottom: 0;">
+                            <strong style="color: #0d6efd;">✔ تحديث مستمر:</strong> مناهجنا مطورة لعام 2026 لتواكب أحدث التغييرات التقنية والذكاء الاصطناعي.
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="col-lg-5 text-center">
+                <div style="padding: 40px; border: 2px dashed #ddd; border-radius: 20px; background-color: #fff;">
+                    <i class="bi bi-journal-check" style="font-size: 80px; color: #0d6efd;"></i>
+                    <h4 style="color: #1a237e; margin-top: 15px; font-weight: bold;">مناهج معتمدة</h4>
+                    <p style="color: #666;">تُسلم المناهج (PDF أو مطبوعة) لجميع المتدربين</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+<div class="modal fade" id="studentModal" tabindex="-1" aria-hidden="true" dir="rtl">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title fw-bold"><i class="bi bi-person-plus-fill me-2"></i> تسجيل طالب جديد</h5>
+                <button type="button" class="btn-close m-0 bg-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-4">
+                <form id="studentForm">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">الاسم بالكامل</label>
+                        <input type="text" id="regName" class="form-control" placeholder="ادخل اسمك الثلاثي" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">رقم الواتساب</label>
+                        <input type="tel" id="regPhone" class="form-control" placeholder="01xxxxxxxxx" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">الكورس المطلوب</label>
+                        <select id="regCourse" class="form-select" required>
+                            <option value="" selected disabled>اختر الكورس...</option>
+                            <option value="برمجة">برمجة (Web Development)</option>
+                            <option value="أوفيس">ميكروسوفت أوفيس (Office)</option>
+                            <option value="أكسيس">قواعد بيانات (Access)</option>
+                            <option value="حاسب آلي">أساسيات الحاسب (IT)</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100 fw-bold py-2">تأكيد التسجيل وإرسال البيانات</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<style>
+        body { background-color: #f4f7f6; font-family: 'Segoe UI', sans-serif; }
+        .hero-section { background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); color: white; padding: 60px 0; margin-bottom: 40px; border-bottom-left-radius: 50px; border-bottom-right-radius: 50px; }
+        .card-subject { border: none; border-radius: 20px; transition: all 0.3s ease; overflow: hidden; box-shadow: 0 10px 20px rgba(0,0,0,0.05); }
+        .card-subject:hover { transform: translateY(-10px); box-shadow: 0 15px 30px rgba(0,0,0,0.15); }
+        .btn-exam { border-radius: 10px; font-weight: bold; padding: 12px; font-size: 1.1rem; }
+        .icon-box { font-size: 3rem; margin-bottom: 15px; }
+</style>
+<header class="hero-section text-center">
+    <div class="container">
+        <h1 class="display-4 fw-bold">منصة الاختبارات الذكية</h1>
+        <p class="lead">اختر المادة وابدأ اختبار قياس المستوى فوراً</p>
+    </div>
+</header>
+<div class="container mb-5">
+    <div class="row g-4">
+        
+        <div class="col-md-3">
+            <div class="card card-subject h-100 text-center p-4">
+                <div class="icon-box text-primary"><i class="bi bi-file-earmark-word"></i></div>
+                <h4 class="fw-bold">Word</h4>
+                <p class="text-muted">معالجة النصوص</p>
+                <a href="cod/البرامج/وارد.html" class="btn btn-primary btn-exam">بدء الاختبار</a>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card card-subject h-100 text-center p-4">
+                <div class="icon-box text-success"><i class="bi bi-file-earmark-excel"></i></div>
+                <h4 class="fw-bold">Excel</h4>
+                <p class="text-muted">الجداول الحسابية</p>
+                <a href="cod/البرامج/اكسيل.html" class="btn btn-success btn-exam">بدء الاختبار</a>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card card-subject h-100 text-center p-4">
+                <div class="icon-box text-danger"><i class="bi bi-database"></i></div>
+                <h4 class="fw-bold">Access</h4>
+                <p class="text-muted">قواعد البيانات</p>
+                <a href="cod/البرامج/اكسيس.html" class="btn btn-danger btn-exam" style="background-color: #a4373a; border: none;">بدء الاختبار</a>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card card-subject h-100 text-center p-4">
+                <div class="icon-box" style="color: #b7472a;"><i class="bi bi-file-earmark-slides"></i></div>
+                <h4 class="fw-bold">PowerPoint</h4>
+                <p class="text-muted">العروض التقديمية</p>
+                <a href="cod/البرامج/باوربوينت.html" class="btn btn-exam" style="background-color: #b7472a; color: white;">بدء الاختبار</a>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card card-subject h-100 text-center p-4">
+                <div class="icon-box" style="color: #e34f26;"><i class="bi bi-code-slash"></i></div>
+                <h4 class="fw-bold">HTML 5</h4>
+                <p class="text-muted">هيكلة الويب</p>
+                <a href="cod/البرامج/html.html" class="btn btn-exam" style="background-color: #e34f26; color: white;">بدء الاختبار</a>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card card-subject h-100 text-center p-4">
+                <div class="icon-box" style="color: #264de4;"><i class="bi bi-palette"></i></div>
+                <h4 class="fw-bold">CSS 3</h4>
+                <p class="text-muted">تصميم وتنسيق</p>
+                <a href="cod/البرامج/css.html" class="btn btn-exam" style="background-color: #264de4; color: white;">بدء الاختبار</a>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card card-subject h-100 text-center p-4">
+                <div class="icon-box" style="color: #f7df1e;"><i class="bi bi-lightning-fill"></i></div>
+                <h4 class="fw-bold">JavaScript</h4>
+                <p class="text-muted">برمجة التفاعل</p>
+                <a href="cod/البرامج/js.html" class="btn btn-exam text-dark" style="background-color: #f7df1e;">بدء الاختبار</a>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card card-subject h-100 text-center p-4">
+                <div class="icon-box" style="color: #777bb4;"><i class="bi bi-server"></i></div>
+                <h4 class="fw-bold">PHP</h4>
+                <p class="text-muted">برمجة السيرفر</p>
+                <a href="cod/البرامج/php.html" class="btn btn-exam" style="background-color: #777bb4; color: white;">بدء الاختبار</a>
+            </div>
+        </div>
+
+    </div>
+</div>
+<style>
+    /* تنسيق الفوتر */
+    .simple-footer {
+        background-color: transparent; /* خلفية شفافة ليبقى بسيطاً */
+        border-top: 1px solid #eee; /* خط خفيف جداً من الأعلى */
+    }
+
+    .footer-line {
+        height: 3px;
+        width: 40px;
+        background-color: var(--accent, #3b82f6); /* خط ملون صغير فوق الاسم */
+        margin: 0 auto;
+        border-radius: 10px;
+    }
+
+    .simple-footer h5 {
+        letter-spacing: 1px;
+        transition: 0.3s;
+        cursor: default;
+    }
+
+    .simple-footer h5:hover {
+        color: var(--accent, #3b82f6) !important;
+    }
+</style>
+<style>
+    .main-footer {
+        background-color: #ffffff !important;
+        border-top: 1px solid #eee;
+        position: relative;
+        z-index: 10;
+        display: block !important; /* لضمان الظهور */
+        clear: both;
+    }
+    .footer-links a {
+        text-decoration: none;
+        color: #6c757d;
+        transition: 0.3s;
+        display: inline-block;
+    }
+    .footer-links a:hover {
+        color: #0d6efd;
+        transform: translateX(-5px);
+    }
+    .social-icon {
+        width: 40px; height: 40px;
+        background: #f8f9fa;
+        display: flex; align-items: center; justify-content: center;
+        border-radius: 50%; color: #1a237e; text-decoration: none; transition: 0.3s;
+    }
+    .social-icon:hover {
+        background: #0d6efd; color: #fff; transform: translateY(-5px);
+    }
+</style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<footer class="main-footer pt-5 mt-5 shadow-sm">
+    <div class="container">
+        <div class="row g-4 text-dark">
+            <div class="col-lg-4 col-md-6">
+                <h5 class="fw-bold mb-4 text-primary">ENG ACADEMY</h5>
+                <p class="text-muted small">منصة تعليمية متخصصة في تدريب وتأهيل الكوادر التقنية بأحدث المناهج لعام 2026.</p>
+                <div class="d-flex gap-2">
+                    <a href="https://www.facebook.com/share/1DFtxsHEcV/?mibextid=wwXIfr" class="social-icon"><i class="bi bi-facebook"></i></a>
+                    <a href="https://github.com/abrahiam66" class="social-icon"><i class="bi bi-github"></i></a>
+                    <a href="https://wa.me/201068061560" class="social-icon"><i class="bi bi-whatsapp"></i></a>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <h5 class="fw-bold mb-4">روابط سريعة</h5>
+                <ul class="list-unstyled footer-links">
+                    <li><a href="index.html">الرئيسية</a></li>
+                    <li><a href="#smart-filter">المسارات التعليمية</a></li>
+                    <li><a href="cod/تواصل.html">تواصل معي </a></li>
+                </ul>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <h5 class="fw-bold mb-4">التواصل المباشر</h5>
+                <p class="text-muted small"><i class="bi bi-geo-alt me-2 text-primary"></i>الشرقيه - كفرصقر - شارع المستشفي</p>
+                <p class="text-muted small"><i class="bi bi-telephone me-2 text-primary"></i>01068061560</p>
+            </div>
+        </div>
+        <hr class="my-4 opacity-25">
+       
+    </div>
+</footer>
+<footer class="simple-footer py-4 mt-5">
+    <div class="container text-center">
+        <div class="footer-line mb-3"></div>
+        <h5 class="fw-bold mb-0 text-secondary">
+            ENG-ABRAHIAM MOHAMED
+        </h5>
+        <small class="text-muted opacity-50">© 2026</small>
+    </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="cod/style.js"></script>
+</body>
+</html>

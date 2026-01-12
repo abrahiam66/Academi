@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ar" >
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>نظام إدارة الطلاب والاشتراكات</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font-family: "Cairo", sans-serif;
+      direction: rtl;
+      background: #f4f6f9;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      background: #0052cc;
+      color: white;
+      padding: 15px 20px;
+      text-align: center;
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+    main {
+      flex: 1;
+      display: flex;
+      height: calc(100vh - 60px);
+      overflow: hidden;
+      flex-direction: row;
+    }
+    #sidebar {
+      background: white;
+      width: 65%;
+      border-right: 1px solid #ddd;
+      display: flex;
+      flex-direction: column;
+      padding: 15px;
+      overflow-y: auto;
+      transition: all 0.3s ease;
+    }
+    #sidebar h2 {
+      margin: 0 0 15px 0;
+      text-align: center;
+      color: #0052cc;
+    }
+    #studentList {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      flex: 1;
+      overflow-y: auto;
+    }
+    #studentList li {
+      padding: 12px 10px;
+      margin-bottom: 8px;
+      background: #e3e9f8;
+      border-radius: 6px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+      color: #222;
+      transition: background-color 0.2s;
+    }
+    #studentList li.selected {
+      background-color: #0052cc;
+      color: white;
+    }
+    #studentList li span.status {
+      font-size: 0.85rem;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background-color: #28a745;
+      color: white;
+      user-select: none;
+    }
+    #studentList li span.status.unpaid {
+      background-color: #dc3545;
+    }
+    #addStudentForm {
+      margin-top: 15px;
+      border-top: 1px solid #ccc;
+      padding-top: 15px;
+    }
+    #addStudentForm label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: bold;
+      color: #333;
+    }
+    #addStudentForm input[type="text"],
+    #addStudentForm input[type="date"] {
+      width: 100%;
+      padding: 8px 10px;
+      margin-bottom: 12px;
+      border: 1px solid #aaa;
+      border-radius: 6px;
+      font-size: 1rem;
+    }
+    #addStudentForm button {
+      background-color: #0052cc;
+      color: white;
+      border: none;
+      width: 100%;
+      padding: 10px;
+      font-size: 1.1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background-color 0.3s;
+    }
+    #addStudentForm button:hover {
+      background-color: #003d99;
+    }
+    #studentDetails {
+      flex: 1;
+      max-width: 35%;
+      background: white;
+      margin-left: 10px;
+      border-radius: 8px;
+      padding: 25px 20px;
+      box-shadow: 0 0 12px rgba(0,0,0,0.12);
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+    }
+    #studentDetails h2 {
+      margin-top: 0;
+      margin-bottom: 15px;
+      color: #0052cc;
+      text-align: center;
+    }
+    #studentDetails p {
+      font-size: 1.1rem;
+      margin: 8px 0;
+    }
+    #studentDetails label {
+      font-weight: bold;
+      margin-top: 20px;
+      display: block;
+    }
+    #studentDetails button.togglePay,
+    #studentDetails button.deleteStudent {
+      margin-top: 15px;
+      padding: 10px;
+      color: white;
+      font-size: 1rem;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      width: 100%;
+      transition: background-color 0.3s;
+    }
+    #studentDetails button.togglePay {
+      background-color: #28a745;
+    }
+    #studentDetails button.togglePay.unpaid {
+      background-color: #dc3545;
+    }
+    #studentDetails button.togglePay:hover,
+    #studentDetails button.deleteStudent:hover {
+      opacity: 0.85;
+    }
+    #studentDetails button.deleteStudent {
+      background-color: #dc3545;
+    }
+    @media (max-width: 720px) {
+      main {
+        flex-direction: column;
+        height: auto;
+      }
+      #sidebar {
+        width: 100%;
+        height: 320px;
+        border-right: none;
+        border-bottom: 1px solid #ddd;
+        padding: 10px 15px 5px 15px;
+      }
+      #studentDetails {
+        margin-left: 0;
+        margin-top: 15px;
+        max-width: 100%;
+        height: auto;
+        padding: 20px 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>نظام إدارة الطلاب والاشتراكات</header>
+
+  <main>
+    <aside id="sidebar">
+      <h2>قائمة الطلاب</h2>
+      <ul id="studentList"></ul>
+
+      <form id="addStudentForm">
+        <h3>إضافة طالب جديد</h3>
+        <label for="studentName">اسم الطالب:</label>
+        <input type="text" id="studentName" placeholder="اكتب اسم الطالب" required />
+
+        <label for="joinDate">تاريخ الانضمام:</label>
+        <input type="date" id="joinDate" required />
+
+        <button type="submit">إضافة الطالب</button>
+      </form>
+    </aside>
+
+    <section id="studentDetails">
+      <h2>تفاصيل الطالب</h2>
+      <p><strong>الاسم:</strong> <span id="detailName">لا يوجد طالب محدد</span></p>
+      <p><strong>تاريخ الانضمام:</strong> <span id="detailDate">-</span></p>
+      <p><strong>حالة الدفع:</strong> <span id="detailStatus">-</span></p>
+      <button id="togglePayBtn" class="togglePay" disabled>تغيير حالة الدفع</button>
+      <button id="deleteStudentBtn" class="deleteStudent" disabled>حذف الطالب</button>
+    </section>
+  </main>
+
+  <script>
+    const studentListEl = document.getElementById('studentList');
+    const addStudentForm = document.getElementById('addStudentForm');
+    const studentNameInput = document.getElementById('studentName');
+    const joinDateInput = document.getElementById('joinDate');
+    const detailName = document.getElementById('detailName');
+    const detailDate = document.getElementById('detailDate');
+    const detailStatus = document.getElementById('detailStatus');
+    const togglePayBtn = document.getElementById('togglePayBtn');
+    const deleteStudentBtn = document.getElementById('deleteStudentBtn');
+
+    let students = JSON.parse(localStorage.getItem('studentsData')) || [];
+    let selectedStudentIndex = null;
+
+    function saveStudents() {
+      localStorage.setItem('studentsData', JSON.stringify(students));
+    }
+
+    function renderStudentList() {
+      studentListEl.innerHTML = '';
+      students.forEach((student, index) => {
+        const li = document.createElement('li');
+        li.textContent = student.name;
+        li.dataset.index = index;
+
+        const statusSpan = document.createElement('span');
+        statusSpan.classList.add('status');
+        if(student.paid) {
+          statusSpan.textContent = 'مدفوع';
+        } else {
+          statusSpan.textContent = 'لم يدفع';
+          statusSpan.classList.add('unpaid');
+        }
+        li.appendChild(statusSpan);
+
+        if(index === selectedStudentIndex) {
+          li.classList.add('selected');
+        }
+        li.onclick = () => {
+          selectedStudentIndex = index;
+          renderStudentList();
+          showStudentDetails();
+        };
+        studentListEl.appendChild(li);
+      });
+
+      if(students.length === 0){
+        selectedStudentIndex = null;
+        showStudentDetails();
+      }
+    }
+
+    function showStudentDetails() {
+      if(selectedStudentIndex === null || !students[selectedStudentIndex]) {
+        detailName.textContent = "لا يوجد طالب محدد";
+        detailDate.textContent = "-";
+        detailStatus.textContent = "-";
+        togglePayBtn.disabled = true;
+        deleteStudentBtn.disabled = true;
+        togglePayBtn.classList.remove('unpaid');
+        togglePayBtn.textContent = "تغيير حالة الدفع";
+        return;
+      }
+      const student = students[selectedStudentIndex];
+      detailName.textContent = student.name;
+      detailDate.textContent = student.joinDate;
+      detailStatus.textContent = student.paid ? "مدفوع" : "لم يدفع";
+      togglePayBtn.disabled = false;
+      deleteStudentBtn.disabled = false;
+      if(student.paid) {
+        togglePayBtn.classList.remove('unpaid');
+        togglePayBtn.textContent = "تغيير الحالة إلى (لم يدفع)";
+      } else {
+        togglePayBtn.classList.add('unpaid');
+        togglePayBtn.textContent = "تغيير الحالة إلى (مدفوع)";
+      }
+    }
+
+    togglePayBtn.onclick = () => {
+      if(selectedStudentIndex === null) return;
+      students[selectedStudentIndex].paid = !students[selectedStudentIndex].paid;
+      saveStudents();
+      renderStudentList();
+      showStudentDetails();
+    };
+
+    deleteStudentBtn.onclick = () => {
+      if(selectedStudentIndex === null) return;
+      const confirmDelete = confirm(`هل أنت متأكد أنك تريد حذف الطالب "${students[selectedStudentIndex].name}"؟`);
+      if(confirmDelete) {
+        students.splice(selectedStudentIndex, 1);
+        selectedStudentIndex = students.length > 0 ? 0 : null;
+        saveStudents();
+        renderStudentList();
+        showStudentDetails();
+      }
+    };
+
+    addStudentForm.onsubmit = (e) => {
+      e.preventDefault();
+      const name = studentNameInput.value.trim();
+      const joinDate = joinDateInput.value;
+
+      if(name === '' || joinDate === '') {
+        alert("يرجى إدخال اسم وتاريخ الانضمام.");
+        return;
+      }
+
+      students.push({ name, joinDate, paid: false });
+      saveStudents();
+      studentNameInput.value = '';
+      joinDateInput.value = '';
+      selectedStudentIndex = students.length -1;
+      renderStudentList();
+      showStudentDetails();
+    };
+
+    renderStudentList();
+    showStudentDetails();
+  </script>
+</body>
+</html>

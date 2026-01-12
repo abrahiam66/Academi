@@ -1,0 +1,165 @@
+ <!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>الاشتراكات - إدارة الطلاب</title>
+  <style>
+    body {
+      font-family: "Cairo", sans-serif;
+      direction: rtl;
+      margin: 0;
+      background-color: #f4f6f9;
+    }
+    header, footer {
+      background-color: #0052cc;
+      color: white;
+      text-align: center;
+      padding: 20px 0;
+    }
+    nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      padding: 8px 15px;
+      display: block;
+    }
+    nav a:hover {
+      text-decoration: underline;
+    }
+    main {
+      max-width: 900px;
+      margin: 40px auto;
+      background-color: white;
+      border-radius: 8px;
+      padding: 20px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    h1, h2 {
+      text-align: center;
+      color: #0052cc;
+      margin: 0 0 20px 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 12px;
+      text-align: center;
+    }
+    th {
+      background-color: #0052cc;
+      color: white;
+    }
+    tr:nth-child(even) {
+      background-color: #f9f9f9;
+    }
+    .paid-btn {
+      background-color: #28a745;
+      color: white;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+    .paid-btn.unpaid {
+      background-color: #dc3545;
+    }
+    .paid-btn:hover {
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>حالة الاشتراكات الشهرية</h1>
+    <nav>
+      <ul>
+        <li><a href="index1.html">الرئيسية</a></li>
+        <li><a href="الطلاب.html">الطلاب</a></li>
+        <li><a href="الاشتراكات.html">الاشتراكات</a></li>
+        <li><a href="الاعدادات.html">الإعدادات</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h2>الاشتراكات الشهرية للطلاب</h2>
+    <table id="paymentsTable">
+      <thead>
+        <tr>
+          <th>رقم</th>
+          <th>اسم الطالب</th>
+          <th>حالة الدفع</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- الصفوف تظهر هنا -->
+      </tbody>
+    </table>
+  </main>
+
+  <footer>
+    <p>جميع الحقوق محفوظة &copy; 2025 إبراهيم</p>
+  </footer>
+
+  <script>
+    // جلب قائمة الطلاب من localStorage أو الافتراضي
+    let students = JSON.parse(localStorage.getItem('studentsList')) || [
+      "محمد أحمد",
+      "سارة علي",
+      "علي حسن",
+      "مريم يوسف"
+    ];
+
+    // جلب حالة الدفع من localStorage أو إنشاء جديد
+    let payments = JSON.parse(localStorage.getItem('paymentsStatus')) || {};
+
+    const tableBody = document.querySelector('#paymentsTable tbody');
+
+    function renderPayments() {
+      tableBody.innerHTML = '';
+      students.forEach((student, index) => {
+        const paid = payments[student] === true;
+        const btnClass = paid ? 'paid-btn' : 'paid-btn unpaid';
+        const btnText = paid ? 'مدفوع' : 'لم يدفع';
+
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${index + 1}</td>
+          <td>${student}</td>
+          <td><button class="${btnClass}" data-student="${student}">${btnText}</button></td>
+        `;
+        tableBody.appendChild(tr);
+      });
+
+      // إضافة حدث لكل زر لتبديل حالة الدفع
+      document.querySelectorAll('.paid-btn').forEach(btn => {
+        btn.onclick = () => {
+          const name = btn.getAttribute('data-student');
+          payments[name] = !payments[name];
+          localStorage.setItem('paymentsStatus', JSON.stringify(payments));
+          renderPayments();
+        };
+      });
+    }
+
+    // تشغيل العرض عند تحميل الصفحة
+    window.onload = () => {
+      renderPayments();
+    };
+  </script>
+</body>
+</html>

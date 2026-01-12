@@ -1,0 +1,213 @@
+ <!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>الطلاب - إدارة الطلاب</title>
+  <style>
+    body {
+      font-family: "Cairo", sans-serif;
+      direction: rtl;
+      margin: 0;
+      background-color: #f4f6f9;
+    }
+    header, footer {
+      background-color: #0052cc;
+      color: white;
+      text-align: center;
+      padding: 20px 0;
+    }
+    nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      padding: 8px 15px;
+      display: block;
+    }
+    nav a:hover {
+      text-decoration: underline;
+    }
+    main {
+      max-width: 900px;
+      margin: 40px auto;
+      background-color: white;
+      border-radius: 8px;
+      padding: 20px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    h1, h2 {
+      text-align: center;
+      color: #0052cc;
+      margin: 0 0 20px 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 12px;
+      text-align: center;
+    }
+    th {
+      background-color: #0052cc;
+      color: white;
+    }
+    tr:nth-child(even) {
+      background-color: #f9f9f9;
+    }
+    /* زر إضافة طالب */
+    #addStudentBtn {
+      background-color: #0052cc;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      font-weight: bold;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-bottom: 15px;
+      transition: background-color 0.3s;
+      float: left;
+    }
+    #addStudentBtn:hover {
+      background-color: #003d99;
+    }
+    /* نموذج الإضافة */
+    #studentForm {
+      display: none;
+      margin-top: 20px;
+      border: 1px solid #ccc;
+      padding: 20px;
+      border-radius: 8px;
+      background-color: #eef4ff;
+    }
+    #studentForm label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: bold;
+    }
+    #studentForm input[type="text"] {
+      width: 100%;
+      padding: 8px;
+      margin-bottom: 15px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+    #studentForm button {
+      background-color: #0052cc;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      font-weight: bold;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+    #studentForm button:hover {
+      background-color: #003d99;
+    }
+    .clear {
+      clear: both;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>قائمة الطلاب</h1>
+    <nav>
+      <ul>
+        <li><a href="index1.html">الرئيسية</a></li>
+        <li><a href="الطلاب.html">الطلاب</a></li>
+        <li><a href="الاشتراكات.html">الاشتراكات</a></li>
+        <li><a href="الاعدادات.html">الإعدادات</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <button id="addStudentBtn">إضافة طالب جديد</button>
+    <div class="clear"></div>
+
+    <form id="studentForm">
+      <label for="studentName">اسم الطالب:</label>
+      <input type="text" id="studentName" placeholder="أدخل اسم الطالب" required />
+      <button type="submit">حفظ الطالب</button>
+    </form>
+
+    <table id="studentsTable">
+      <thead>
+        <tr>
+          <th>رقم</th>
+          <th>اسم الطالب</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- الطلاب يظهرون هنا -->
+      </tbody>
+    </table>
+  </main>
+
+  <footer>
+    <p>جميع الحقوق محفوظة &copy; 2025 إبراهيم</p>
+  </footer>
+
+  <script>
+    const addBtn = document.getElementById('addStudentBtn');
+    const form = document.getElementById('studentForm');
+    const studentNameInput = document.getElementById('studentName');
+    const tableBody = document.querySelector('#studentsTable tbody');
+
+    let students = JSON.parse(localStorage.getItem('studentsList')) || [];
+
+    function renderStudents() {
+      tableBody.innerHTML = '';
+      students.forEach((student, index) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${index + 1}</td>
+          <td>${student}</td>
+        `;
+        tableBody.appendChild(tr);
+      });
+    }
+
+    addBtn.addEventListener('click', () => {
+      if(form.style.display === 'block'){
+        form.style.display = 'none';
+      } else {
+        form.style.display = 'block';
+        studentNameInput.focus();
+      }
+    });
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const name = studentNameInput.value.trim();
+      if(name && !students.includes(name)) {
+        students.push(name);
+        localStorage.setItem('studentsList', JSON.stringify(students));
+        renderStudents();
+        studentNameInput.value = '';
+        form.style.display = 'none';
+      } else if(students.includes(name)) {
+        alert('هذا الاسم موجود بالفعل.');
+      }
+    });
+
+    // عرض الطلاب عند تحميل الصفحة
+    window.addEventListener('load', () => {
+      renderStudents();
+    });
+  </script>
+</body>
+</html>

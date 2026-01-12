@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>كل الكورسات | المهندس إبراهيم محمد</title>
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #f5f7fa;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 40px 20px;
+    }
+
+    h2 {
+      text-align: center;
+      color: #007bff;
+      font-size: 2.2rem;
+      margin-bottom: 40px;
+    }
+
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 30px;
+    }
+
+    .card {
+      background-color: #fff;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+    }
+
+    .card h3 {
+      color: #0056b3;
+      margin-bottom: 15px;
+    }
+
+    .card p {
+      color: #333;
+      margin-bottom: 20px;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    .card button {
+      background-color: #007bff;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: background-color 0.3s ease;
+    }
+
+    .card button:hover {
+      background-color: #0056b3;
+    }
+  </style>
+</head>
+<body>
+<header style="background-color: #007bff; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;">
+  <div style="color: white; font-size: 1.5rem; font-weight: bold;">أكاديمية المهندس إبراهيم محمد</div>
+  <nav style="display: flex; flex-wrap: wrap; gap: 15px; justify-content: center; margin-top: 10px;">
+    <a href="index.html" style="color: white; text-decoration: none; font-size: 1rem;">الرئيسية</a>
+    <a href="الكورسات.html" style="color: white; text-decoration: none; font-size: 1rem;">الكورسات</a>
+    <a href="brogect my/index.html" style="color: white; text-decoration: none; font-size: 1rem;">المعلمين</a>
+    <a href="تسجيل دخول الطلاب.html" style="color: white; text-decoration: none; font-size: 1rem;">تسجيل الدخول</a>
+  </nav>
+</header>
+
+  <div class="container">
+    <h2>جميع الكورسات المتاحة</h2>
+    <div class="courses-grid">
+
+      <!-- كورس تصميم مواقع -->
+      <div class="card">
+        <h3>💻 تصميم مواقع (HTML, CSS, JS)</h3>
+        <p>تعلم إنشاء مواقع احترافية من الصفر حتى الاحتراف باستخدام أدوات تصميم قوية ومتقدمة.</p>
+        <button onclick="register('تصميم مواقع')">سجّل الآن</button>
+      </div>
+
+      <!-- Microsoft Office -->
+      <div class="card">
+        <h3>📂 دورة Microsoft Office</h3>
+        <p>شاملة Word, Excel, PowerPoint, Access لكل استخدامات العمل والدراسة.</p>
+        <button onclick="register('Microsoft Office')">سجّل الآن</button>
+      </div>
+
+      <!-- Excel متقدم -->
+      <div class="card">
+        <h3>📊 Excel متقدم</h3>
+        <p>تحليل البيانات، الجداول المحورية، المعادلات المتقدمة، والتقارير التفاعلية.</p>
+        <button onclick="register('اكسيل متقدم')">سجّل الآن</button>
+      </div>
+
+      <!-- Word -->
+      <div class="card">
+        <h3>📝 Word احترافي</h3>
+        <p>إتقان تنسيق المستندات، تصميم السيرة الذاتية، إعداد التقارير الأكاديمية باحترافية.</p>
+        <button onclick="register('Word')">سجّل الآن</button>
+      </div>
+
+      <!-- PowerPoint -->
+      <div class="card">
+        <h3>🎞️ PowerPoint</h3>
+        <p>تعلم كيفية تصميم عروض تقديمية جذابة ومؤثرة بأسلوب إبداعي.</p>
+        <button onclick="register('PowerPoint')">سجّل الآن</button>
+      </div>
+
+      <!-- Access -->
+      <div class="card">
+        <h3>🗃️ Access</h3>
+        <p>إدارة قواعد البيانات ببساطة، وإنشاء تطبيقات صغيرة للمدارس أو المحلات.</p>
+        <button onclick="register('Access')">سجّل الآن</button>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    function register(courseName) {
+      const message = `السلام عليكم، أريد التسجيل في كورس: ${courseName}`;
+      const url = `https://wa.me/201227004788?text=${encodeURIComponent(message)}`;
+      window.open(url, "_blank");
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>فتح حساب جديد | بنك مصر</title>
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #f9f9f9;
+      padding: 30px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #800000;
+      margin-bottom: 30px;
+    }
+
+    form {
+      max-width: 600px;
+      margin: auto;
+      background: #fff;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: bold;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+
+    button {
+      background-color: #800000;
+      color: white;
+      padding: 12px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      width: 100%;
+      font-size: 16px;
+    }
+
+    .message {
+      text-align: center;
+      font-weight: bold;
+      color: green;
+      margin-top: 20px;
+    }
+
+    footer {
+      background-color: #800000;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>فتح حساب جديد في بنك مصر</h1>
+
+  <form id="accountForm">
+    <label>الاسم الكامل</label>
+    <input type="text" required>
+
+    <label>الرقم القومي</label>
+    <input type="text" required>
+
+    <label>رقم الهاتف</label>
+    <input type="tel" required>
+
+    <label>البريد الإلكتروني</label>
+    <input type="email" required>
+
+    <label>نوع الحساب</label>
+    <select required>
+      <option value="">-- اختر نوع الحساب --</option>
+      <option>حساب جاري</option>
+      <option>حساب توفير</option>
+      <option>حساب دولاري</option>
+    </select>
+
+    <label>العنوان</label>
+    <textarea rows="2" required></textarea>
+
+    <button type="submit">فتح الحساب</button>
+    <p class="message" id="successMsg"></p>
+  </form>
+
+  <footer>
+    &copy; بنك مصر 2025
+  </footer>
+
+  <script>
+    document.getElementById("accountForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      document.getElementById("successMsg").textContent = "✅ تم إرسال طلب فتح الحساب بنجاح، سيتم التواصل معك قريبًا.";
+    });
+  </script>
+
+</body>
+</html>

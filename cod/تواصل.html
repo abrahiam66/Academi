@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المهندس إبراهيم محمد | خدمات وحلول تقنية</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #0f172a;
+            --accent: #3b82f6;
+            --success: #25d366;
+            --dark-blue: #1e293b;
+        }
+
+        body { 
+            background-color: #f8fafc; 
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            color: var(--primary);
+            scroll-behavior: smooth;
+        }
+
+        /* Navbar - شريط التنقل */
+        .navbar {
+            transition: 0.5s;
+            background: transparent;
+        }
+        .navbar.scrolled {
+            background: rgba(15, 23, 42, 0.95) !important;
+            backdrop-filter: blur(10px);
+            padding: 10px 0;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        /* Huge Header Section - الهيدر العملاق */
+        .main-header {
+            height: 100vh;
+            background: linear-gradient(rgba(15, 23, 42, 0.8), rgba(15, 23, 42, 0.8)), 
+                        url('https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom-left-radius: 80px;
+            border-bottom-right-radius: 80px;
+            position: relative;
+        }
+
+        .header-content { max-width: 900px; text-align: center; color: white; }
+
+        /* Mouse Scroll Animation */
+        .mouse-scroll {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            text-align: center;
+        }
+        .mouse {
+            width: 26px; height: 42px;
+            border: 2px solid white; border-radius: 15px;
+            display: inline-block; position: relative;
+        }
+        .wheel {
+            width: 4px; height: 8px; background: white;
+            border-radius: 2px; position: absolute;
+            top: 8px; left: 50%; transform: translateX(-50%);
+            animation: scroll-anim 2s infinite;
+        }
+        @keyframes scroll-anim {
+            0% { opacity: 1; top: 8px; }
+            100% { opacity: 0; top: 25px; }
+        }
+
+        /* Cards Style - الكروت */
+        .card-link {
+            border: none; border-radius: 25px; background: white;
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-decoration: none; color: inherit; display: block;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            padding: 40px 20px;
+        }
+        .card-link:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+            color: var(--accent);
+        }
+
+        /* Contact Form - فورم التواصل */
+        .contact-form {
+            background: white; border-radius: 35px; padding: 50px;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.1);
+        }
+        .form-control {
+            border-radius: 15px; padding: 15px; border: 2px solid #f1f5f9;
+            background-color: #f8fafc; margin-bottom: 15px;
+        }
+        .form-control:focus {
+            border-color: var(--accent); box-shadow: none; background-color: white;
+        }
+
+        .btn-whatsapp {
+            background-color: var(--success); color: white;
+            border: none; border-radius: 15px; padding: 18px;
+            font-weight: bold; width: 100%; transition: 0.3s;
+        }
+        .btn-whatsapp:hover { background-color: #128c7e; transform: scale(1.02); color: white; }
+
+        .whatsapp-float {
+            position: fixed; bottom: 30px; left: 30px;
+            background-color: var(--success); color: white;
+            width: 60px; height: 60px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 30px; z-index: 1000; box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm fixed-top py-3">
+    <div class="container">
+        <a class="navbar-brand fw-bold fs-3 text-primary" href="#">
+             المهندس إبراهيم محمد
+        </a>
+
+        <div class="d-flex gap-2 ms-auto">
+            <a href="../index.html" class="btn btn-outline-secondary rounded-pill px-4 btn-sm fw-bold">
+                <i class="bi bi-arrow-right me-1"></i> العودة
+            </a>
+            
+            <a href="https://wa.me/201068061560" class="btn btn-success rounded-pill px-4 btn-sm fw-bold shadow-sm">
+                <i class="bi bi-whatsapp me-1"></i> تواصل معي
+            </a>
+        </div>
+    </div>
+</nav>
+
+<div style="margin-top: 100px;"></div>
+
+<style>
+    /* لمسات جمالية بسيطة */
+    .navbar-brand {
+        letter-spacing: -1px;
+    }
+    .btn {
+        transition: 0.3s all ease;
+        display: flex;
+        align-items: center;
+    }
+    .btn:hover {
+        transform: translateY(-2px);
+    }
+    /* لجعل الهيدر متجاوب تماماً في الموبايل */
+    @media (max-width: 576px) {
+        .navbar-brand { font-size: 1.2rem !important; }
+        .btn { padding: 8px 15px !important; font-size: 0.8rem; }
+    }
+</style>
+
+
+<section id="services" class="container py-5 mt-5">
+    <div class="text-center mb-5" data-aos="fade-up">
+        <h2 class="fw-bold display-5">مجالات الخبرة</h2>
+        <div class="mx-auto bg-accent" style="height: 5px; width: 70px; border-radius: 10px;"></div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-md-3" data-aos="fade-up" data-aos-delay="100">
+            <a href="word.html" class="card-link text-center">
+                <i class="bi bi-file-earmark-word text-primary fs-1 mb-3"></i>
+                <h4 class="fw-bold">MS Word</h4>
+                <p class="text-muted">تنسيق التقارير والمستندات</p>
+            </a>
+        </div>
+        <div class="col-md-3" data-aos="fade-up" data-aos-delay="200">
+            <a href="excel.html" class="card-link text-center">
+                <i class="bi bi-file-earmark-excel text-success fs-1 mb-3"></i>
+                <h4 class="fw-bold">MS Excel</h4>
+                <p class="text-muted">تحليل البيانات والجداول</p>
+            </a>
+        </div>
+        <div class="col-md-3" data-aos="fade-up" data-aos-delay="300">
+            <a href="courses.html" class="card-link text-center">
+                <i class="bi bi-code-square text-danger fs-1 mb-3"></i>
+                <h4 class="fw-bold">Web Dev</h4>
+                <p class="text-muted">بناء وتطوير المواقع</p>
+            </a>
+        </div>
+        <div class="col-md-3" data-aos="fade-up" data-aos-delay="400">
+            <a href="access.html" class="card-link text-center">
+                <i class="bi bi-database-fill text-info fs-1 mb-3"></i>
+                <h4 class="fw-bold">Databases</h4>
+                <p class="text-muted">إدارة أنظمة الأكسيس</p>
+            </a>
+        </div>
+    </div>
+</section>
+
+<section id="contact" class="container py-5 my-5">
+    <div class="row justify-content-center align-items-center">
+        <div class="col-lg-6" data-aos="fade-left">
+            <div class="contact-form">
+                <h2 class="fw-bold mb-4 text-center">تواصل معي مباشرة</h2>
+                
+                <div class="row">
+                    <div class="col-md-8">
+                        <input type="text" id="name" class="form-control" placeholder="الاسم الكامل">
+                    </div>
+                    <div class="col-md-4">
+                        <input type="number" id="age" class="form-control" placeholder="السن">
+                    </div>
+                </div>
+
+                <input type="tel" id="phone" class="form-control" placeholder="رقم الموبايل">
+                <input type="text" id="address" class="form-control" placeholder="العنوان (المحافظة / المدينة)">
+                <textarea id="message" class="form-control" rows="4" placeholder="بماذا يمكنني مساعدتك؟"></textarea>
+
+                <button onclick="sendToWhatsApp()" class="btn-whatsapp">
+                    <i class="bi bi-whatsapp me-2"></i> إرسال عبر الواتساب
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="bg-dark text-white py-4 mt-5">
+    <div class="container text-center">
+        <p class="mb-0 small opacity-50">© 2026 جميع الحقوق محفوظة - المهندس إبراهيم محمد</p>
+    </div>
+</footer>
+
+<a href="https://wa.me/201068061560" class="whatsapp-float" target="_blank">
+    <i class="bi bi-whatsapp"></i>
+</a>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    AOS.init({ duration: 1000, once: true });
+
+    // كود تغيير لون الناف بار عند السكرول
+    window.addEventListener('scroll', function() {
+        if (window.scrollY > 80) {
+            document.querySelector('.navbar').classList.add('scrolled');
+        } else {
+            document.querySelector('.navbar').classList.remove('scrolled');
+        }
+    });
+
+    function sendToWhatsApp() {
+        const myNumber = "201068061560";
+        const name = document.getElementById('name').value;
+        const age = document.getElementById('age').value;
+        const phone = document.getElementById('phone').value;
+        const address = document.getElementById('address').value;
+        const message = document.getElementById('message').value;
+
+        if(!name || !phone || !message) {
+            alert("برجاء ملء الحقول الأساسية (الاسم، الهاتف، الرسالة)");
+            return;
+        }
+
+        const text = `*طلب تواصل جديد من الموقع*%0a` +
+                     `--------------------------%0a` +
+                     `*👤 الاسم:* ${name}%0a` +
+                     `*🎂 السن:* ${age}%0a` +
+                     `*📞 الهاتف:* ${phone}%0a` +
+                     `*📍 العنوان:* ${address}%0a` +
+                     `*📝 الرسالة:* ${message}%0a` +
+                     `--------------------------`;
+
+        window.open(`https://wa.me/${myNumber}?text=${text}`, '_blank');
+    }
+</script>
+
+</body>
+</html>

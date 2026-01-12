@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>إعدادات الحساب + تحويل أموال | بنك مصر</title>
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #f2f2f2;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background-color: #800000;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 40px auto;
+      background-color: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      color: #800000;
+      border-right: 5px solid #FFD700;
+      padding-right: 10px;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    label {
+      font-weight: bold;
+    }
+
+    input, select, textarea {
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    button {
+      background-color: #800000;
+      color: white;
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #a52a2a;
+    }
+
+    .divider {
+      height: 2px;
+      background-color: #eee;
+      margin: 40px 0;
+    }
+
+    footer {
+      background-color: #800000;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      margin-top: 60px;
+    }
+
+    .message {
+      margin-top: 10px;
+      font-weight: bold;
+      color: green;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>إعدادات الحساب وتحويل الأموال</h1>
+  </header>
+
+  <div class="container">
+    <!-- ✅ إعدادات الحساب -->
+    <h2>إعدادات الحساب</h2>
+    <form id="settingsForm">
+      <label>الاسم الكامل</label>
+      <input type="text" value="إبراهيم محمد" />
+
+      <label>البريد الإلكتروني</label>
+      <input type="email" value="ibrahim@email.com" />
+
+      <label>رقم الهاتف</label>
+      <input type="tel" value="01000000000" />
+
+      <label>العنوان</label>
+      <textarea rows="2">كفر صقر - الشرقية</textarea>
+
+      <button type="submit">حفظ التغييرات</button>
+      <p class="message" id="settingsMsg"></p>
+    </form>
+
+    <div class="divider"></div>
+
+    <!-- ✅ تحويل أموال -->
+    <h2>تحويل أموال</h2>
+    <form id="transferForm">
+      <label>إلى رقم الحساب</label>
+      <input type="text" placeholder="مثال: 987654321" required />
+
+      <label>المبلغ بالجنيه</label>
+      <input type="number" placeholder="مثال: 1000" required />
+
+      <label>ملاحظة</label>
+      <textarea rows="2" placeholder="اختياري"></textarea>
+
+      <button type="submit">تحويل</button>
+      <p class="message" id="transferMsg"></p>
+    </form>
+  </div>
+
+  <footer>
+    &copy; 2025 بنك مصر - لوحة تحكم العميل
+  </footer>
+
+  <script>
+    // حفظ الإعدادات (وهمي)
+    document.getElementById("settingsForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      document.getElementById("settingsMsg").textContent = "تم حفظ التغييرات بنجاح ✔️";
+    });
+
+    // تحويل الأموال (وهمي)
+    document.getElementById("transferForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      document.getElementById("transferMsg").textContent = "تم إرسال الحوالة بنجاح ✔️";
+    });
+  </script>
+
+</body>
+</html>

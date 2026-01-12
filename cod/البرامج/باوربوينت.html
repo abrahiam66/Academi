@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>اختبار Microsoft PowerPoint</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, sans-serif; text-align: center; background-color: #f9f2f0; padding: 50px; }
+        .card { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); display: inline-block; width: 95%; max-width: 550px; border-top: 8px solid #b7472a; }
+        .btn-start { background: #b7472a; color: white; padding: 15px 40px; border: none; border-radius: 30px; cursor: pointer; font-size: 20px; font-weight: bold; transition: 0.3s; }
+        .btn-start:hover { background: #8e361f; transform: scale(1.05); }
+        .ans-btn { display: block; width: 100%; padding: 12px; margin: 10px 0; background: #fff; border: 2px solid #e1e1e1; cursor: pointer; text-align: right; font-size: 17px; border-radius: 8px; transition: 0.2s; }
+        .ans-btn:hover { border-color: #b7472a; background-color: #fff9f8; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <div id="start-area">
+        <h1 style="color: #b7472a;">اختبار مهارات Microsoft PowerPoint</h1>
+        <p>اختبر مهاراتك في تصميم العروض التقديمية والشرائح</p>
+        <button class="btn-start" onclick="startQuiz()">ابدأ اختبار PowerPoint الآن</button>
+    </div>
+
+    <div id="quiz-area" class="card hidden">
+        <div style="display: flex; justify-content: space-between; color: #666; font-weight: bold; margin-bottom: 10px;">
+            <span>مادة: PowerPoint</span>
+            <span id="q-counter">سؤال 1 من 10</span>
+        </div>
+        <h3 id="q-text" style="color: #333; margin-bottom: 25px;">جاري تحميل السؤال...</h3>
+        <div id="options"></div>
+    </div>
+
+    <div id="result-area" class="card hidden">
+        <h2 style="color: #b7472a;">تم الانتهاء!</h2>
+        <h1 id="score-text" style="font-size: 48px; margin: 20px 0;">درجتك: 0 من 10</h1>
+        <button class="btn-start" onclick="location.reload()">إعادة الاختبار</button>
+    </div>
+
+    <script>
+        const questions = [
+            { q: "لبدء عرض الشرائح من البداية نضغط على زر؟", a: ["F1", "F5", "F10", "F12"], c: 1 },
+            { q: "اختصار إضافة شريحة جديدة (New Slide) هو؟", a: ["Ctrl + N", "Ctrl + M", "Ctrl + S", "Ctrl + D"], c: 1 },
+            { q: "تسمى التأثيرات عند الانتقال من شريحة لأخرى؟", a: ["Animations", "Transitions", "Design", "Layout"], c: 1 },
+            { q: "حركة العناصر (النصوص والصور) داخل الشريحة تسمى؟", a: ["Transitions", "Design", "Animations", "Review"], c: 2 },
+            { q: "ما هو الامتداد الافتراضي لملفات الباوربوينت؟", a: [".docx", ".xlsx", ".pptx", ".accdb"], c: 2 },
+            { q: "للخروج من وضع العرض والرجوع للتصميم نضغط؟", a: ["Enter", "Space", "Esc", "Shift"], c: 2 },
+            { q: "تغيير مقاس الشريحة يكون من تبويب؟", a: ["Design", "Insert", "Home", "Transitions"], c: 0 },
+            { q: "لحفظ العرض كملف فيديو نختار؟", a: ["Save", "Export", "Print", "Share"], c: 1 },
+            { q: "لعرض الشريحة الحالية فقط نضغط؟", a: ["F5", "Shift + F5", "Ctrl + F5", "Alt + F5"], c: 1 },
+            { q: "لإدراج صورة أو شكل هندسي نذهب لتبويب؟", a: ["View", "Insert", "Home", "Slide Show"], c: 1 }
+        ];
+
+        let currentIdx = 0;
+        let score = 0;
+
+        function startQuiz() {
+            document.getElementById('start-area').classList.add('hidden');
+            document.getElementById('quiz-area').classList.remove('hidden');
+            showQuestion();
+        }
+
+        function showQuestion() {
+            const qData = questions[currentIdx];
+            document.getElementById('q-counter').innerText = `سؤال ${currentIdx + 1} من 10`;
+            document.getElementById('q-text').innerText = qData.q;
+            
+            const optionsDiv = document.getElementById('options');
+            optionsDiv.innerHTML = ""; 
+
+            qData.a.forEach((opt, i) => {
+                const btn = document.createElement('button');
+                btn.className = "ans-btn";
+                btn.innerText = opt;
+                btn.onclick = () => checkAnswer(i);
+                optionsDiv.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(i) {
+            if (i === questions[currentIdx].c) {
+                score++;
+            }
+            currentIdx++;
+            if (currentIdx < questions.length) {
+                showQuestion();
+            } else {
+                showResult();
+            }
+        }
+
+        function showResult() {
+            document.getElementById('quiz-area').classList.add('hidden');
+            document.getElementById('result-area').classList.remove('hidden');
+            document.getElementById('score-text').innerText = `درجتك: ${score} من 10`;
+        }
+    </script>
+</body>
+</html>

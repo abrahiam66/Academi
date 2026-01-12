@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>اختبار Excel</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; background-color: #f4f4f4; padding: 50px; }
+        .card { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); display: inline-block; width: 90%; max-width: 500px; }
+        .btn { background: #1d6f42; color: white; padding: 15px 25px; border: none; border-radius: 5px; cursor: pointer; font-size: 18px; margin-top: 20px; text-decoration: none; display: inline-block; }
+        .ans-btn { display: block; width: 100%; padding: 10px; margin: 10px 0; background: #eee; border: 1px solid #ccc; cursor: pointer; text-align: right; font-size: 16px; border-radius: 5px; }
+        .ans-btn:hover { background: #ddd; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <div id="start-area">
+        <h1>مرحباً بك في اختبار Microsoft Excel</h1>
+        <button class="btn" onclick="startQuiz()">ابدأ اختبار Excel الآن</button>
+    </div>
+
+    <div id="quiz-area" class="card hidden">
+        <h3 id="q-counter">سؤال 1 من 10</h3>
+        <h2 id="q-text">السؤال هنا؟</h2>
+        <div id="options">
+            </div>
+    </div>
+
+    <div id="result-area" class="card hidden">
+        <h2>انتهى الاختبار</h2>
+        <h1 id="score-text">درجتك: 0 من 10</h1>
+        <button class="btn" onclick="location.reload()">إعادة الاختبار</button>
+    </div>
+
+    <script>
+        // مصفوفة أسئلة Excel
+        const questions = [
+            { q: "تبدأ أي معادلة في برنامج Excel بعلامة؟", a: ["+", "-", "=", "*"], c: 2 },
+            { q: "الدالة المستخدمة لجمع مجموعة من الأرقام هي؟", a: ["SUM", "AVERAGE", "COUNT", "MAX"], c: 0 },
+            { q: "لدمج الخلايا وتوسيط النص بداخلها نختار؟", a: ["Wrap Text", "Merge & Center", "Sort", "Filter"], c: 1 },
+            { q: "تقاطع العمود مع الصف يسمى بـ؟", a: ["نطاق (Range)", "خلية (Cell)", "جدول", "قاعدة"], c: 1 },
+            { q: "امتداد ملفات برنامج Excel الحديثة هو؟", a: [".docx", ".xlsx", ".pptx", ".txt"], c: 1 },
+            { q: "دالة حساب المتوسط الحسابي للأرقام هي؟", a: ["SUM", "COUNT", "AVERAGE", "IF"], c: 2 },
+            { q: "لتثبيت مرجع الخلية في المعادلة نستخدم رمز؟", a: ["&", "%", "$", "#"], c: 2 },
+            { q: "لاختصار البحث داخل ورقة العمل نضغط؟", a: ["Ctrl + F", "Ctrl + H", "Ctrl + S", "Ctrl + P"], c: 0 },
+            { q: "الدالة التي تستخدم للتحقق من شرط معين هي؟", a: ["SUM", "IF", "MAX", "MIN"], c: 1 },
+            { q: "أقصى عدد صفوف في ورقة العمل الواحدة يصل لـ؟", a: ["1000", "50000", "1048576", "65536"], c: 2 }
+        ];
+
+        let currentIdx = 0;
+        let score = 0;
+
+        function startQuiz() {
+            document.getElementById('start-area').classList.add('hidden');
+            document.getElementById('quiz-area').classList.remove('hidden');
+            showQuestion();
+        }
+
+        function showQuestion() {
+            const qData = questions[currentIdx];
+            document.getElementById('q-counter').innerText = `سؤال ${currentIdx + 1} من 10`;
+            document.getElementById('q-text').innerText = qData.q;
+            
+            const optionsDiv = document.getElementById('options');
+            optionsDiv.innerHTML = ""; 
+
+            qData.a.forEach((opt, i) => {
+                const btn = document.createElement('button');
+                btn.className = "ans-btn";
+                btn.innerText = opt;
+                btn.onclick = () => checkAnswer(i);
+                optionsDiv.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(i) {
+            if (i === questions[currentIdx].c) {
+                score++;
+            }
+            currentIdx++;
+            if (currentIdx < questions.length) {
+                showQuestion();
+            } else {
+                showResult();
+            }
+        }
+
+        function showResult() {
+            document.getElementById('quiz-area').classList.add('hidden');
+            document.getElementById('result-area').classList.remove('hidden');
+            document.getElementById('score-text').innerText = `درجتك: ${score} من 10`;
+        }
+    </script>
+</body>
+</html>

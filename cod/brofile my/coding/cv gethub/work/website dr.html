@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>عيادة دكتور أحمد جمال</title>
+  <style>
+    body {
+      direction: rtl;
+      font-family: 'Cairo', sans-serif;
+      margin: 0;
+      background: #f2f3f7;
+      color: #222;
+    }
+
+    header {
+      background: linear-gradient(135deg, #007b8f, #00b6c9);
+      color: white;
+      text-align: center;
+      padding: 40px 20px;
+      border-bottom: 5px solid #e0f7fa;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 32px;
+    }
+
+    header p {
+      font-size: 18px;
+      margin-top: 10px;
+    }
+
+    section {
+      background: white;
+      margin: 20px;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+    }
+
+    h2 {
+      color: #007b8f;
+      margin-bottom: 15px;
+      font-size: 22px;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    ul li {
+      background: #f8f9fa;
+      margin-bottom: 10px;
+      padding: 12px;
+      border-radius: 8px;
+      border-right: 5px solid #00b6c9;
+    }
+
+    form label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    form input, form textarea {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+
+    form button {
+      margin-top: 20px;
+      padding: 12px 25px;
+      background: #25d366;
+      color: white;
+      border: none;
+      border-radius: 25px;
+      font-size: 18px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    form button:hover {
+      background: #1ebe5d;
+    }
+
+    footer {
+      background: #007b8f;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 30px;
+      font-size: 15px;
+    }
+
+    @media (max-width: 600px) {
+      header h1 { font-size: 24px; }
+      h2 { font-size: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>عيادة د. أحمد جمال</h1>
+    <p>أخصائي الجلدية والتجميل والليزر</p>
+  </header>
+
+  <section>
+    <h2>عن العيادة</h2>
+    <p>نقدم خدمات متكاملة لعلاج مشاكل البشرة والشعر باستخدام أحدث التقنيات، تحت إشراف د. أحمد جمال بخبرة أكثر من 10 سنوات.</p>
+  </section>
+
+  <section>
+    <h2>الخدمات</h2>
+    <ul>
+      <li>علاج حب الشباب وآثاره</li>
+      <li>جلسات نضارة البشرة</li>
+      <li>إزالة الشعر بالليزر</li>
+      <li>حقن بوتوكس وفيلر</li>
+      <li>علاج تساقط الشعر</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>احجز موعدك</h2>
+    <form id="bookingForm">
+      <label>الاسم</label>
+      <input type="text" id="name" required>
+
+      <label>رقم الموبايل</label>
+      <input type="tel" id="phone" required>
+
+      <label>الخدمة المطلوبة</label>
+      <textarea id="service" rows="3" required></textarea>
+
+      <button type="submit">أرسل عبر واتساب</button>
+    </form>
+  </section>
+
+  <footer>
+    <p>📍 العنوان: شارع العيادات - القاهرة</p>
+    <p>📞 واتساب: 01227004788</p>
+  </footer>
+
+  <script>
+    document.getElementById("bookingForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const name = document.getElementById("name").value;
+      const phone = document.getElementById("phone").value;
+      const service = document.getElementById("service").value;
+      const message = `مرحبا، أود حجز موعد:%0a👤 الاسم: ${name}%0a📞 الهاتف: ${phone}%0a💬 الخدمة: ${service}`;
+      const whatsappNumber = "201227004788";
+      window.open(`https://wa.me/${whatsappNumber}?text=${message}`, '_blank');
+    });
+  </script>
+
+</body>
+</html>

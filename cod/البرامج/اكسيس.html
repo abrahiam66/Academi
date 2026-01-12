@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>اختبار Microsoft Access</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, sans-serif; text-align: center; background-color: #f5f0f2; padding: 50px; }
+        .card { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); display: inline-block; width: 95%; max-width: 550px; border-top: 8px solid #a4373a; }
+        .btn-start { background: #a4373a; color: white; padding: 15px 40px; border: none; border-radius: 30px; cursor: pointer; font-size: 20px; font-weight: bold; transition: 0.3s; }
+        .btn-start:hover { background: #7d2a2c; transform: scale(1.05); }
+        .ans-btn { display: block; width: 100%; padding: 12px; margin: 10px 0; background: #fff; border: 2px solid #e1e1e1; cursor: pointer; text-align: right; font-size: 17px; border-radius: 8px; transition: 0.2s; }
+        .ans-btn:hover { border-color: #a4373a; background-color: #fdf6f6; }
+        .hidden { display: none; }
+        #q-text { color: #333; margin-bottom: 25px; }
+    </style>
+</head>
+<body>
+
+    <div id="start-area">
+        <h1 style="color: #a4373a;">اختبار مهارات Microsoft Access</h1>
+        <p>اختبر مهاراتك في تصميم قواعد البيانات، الجداول، والعلاقات</p>
+        <button class="btn-start" onclick="startQuiz()">ابدأ اختبار Access الآن</button>
+    </div>
+
+    <div id="quiz-area" class="card hidden">
+        <div style="display: flex; justify-content: space-between; color: #666; font-weight: bold; margin-bottom: 10px;">
+            <span>مادة: Access</span>
+            <span id="q-counter">سؤال 1 من 10</span>
+        </div>
+        <h3 id="q-text">السؤال سيظهر هنا؟</h3>
+        <div id="options">
+            </div>
+    </div>
+
+    <div id="result-area" class="card hidden">
+        <h2 style="color: #a4373a;">تم الانتهاء!</h2>
+        <h1 id="score-text" style="font-size: 48px; margin: 20px 0;">درجتك: 0 من 10</h1>
+        <button class="btn-start" onclick="location.reload()">إعادة الاختبار</button>
+    </div>
+
+    <script>
+        // مصفوفة أسئلة Access
+        const questions = [
+            { q: "المكون الأساسي والمسؤول عن تخزين البيانات في Access هو؟", a: ["النماذج (Forms)", "التقارير (Reports)", "الجداول (Tables)", "الاستعلامات (Queries)"], c: 2 },
+            { q: "المفتاح الذي يمنع تكرار البيانات في الحقل الواحد يسمى؟", a: ["المفتاح الأجنبي", "المفتاح الأساسي (Primary Key)", "الفهرس", "مفتاح الربط"], c: 1 },
+            { q: "ما هي الأداة التي تستخدم لاستخراج بيانات محددة بناءً على شروط معينة؟", a: ["الاستعلام (Query)", "النموذج", "التقرير", "الماكرو"], c: 0 },
+            { q: "نوع البيانات المناسب لحفظ أسماء الموظفين هو؟", a: ["نص مختصر (Short Text)", "رقم (Number)", "تاريخ", "عملة"], c: 0 },
+            { q: "تستخدم كواجهة سهلة للمستخدم لإدخال البيانات وتعديلها؟", a: ["التقرير", "الاستعلام", "النموذج (Form)", "الجدول"], c: 2 },
+            { q: "لربط جدولين معاً في قاعدة البيانات نستخدم خاصية؟", a: ["تصفية", "العلاقات (Relationships)", "ترتيب", "تنسيق"], c: 1 },
+            { q: "ما هو الامتداد الافتراضي لقاعدة بيانات Access الحديثة؟", a: [".xlsx", ".accdb", ".mdb", ".docx"], c: 1 },
+            { q: "الأداة المخصصة لتنسيق البيانات وتلخيصها لغرض الطباعة هي؟", a: ["النموذج", "الاستعلام", "التقرير (Report)", "الماكرو"], c: 2 },
+            { q: "عند حفظ صورة شخصية للطالب داخل قاعدة البيانات، نستخدم نوع حقل؟", a: ["مرفق (Attachment)", "رقم", "نص", "تاريخ"], c: 0 },
+            { q: "لإجبار المستخدم على ملء حقل معين ومنع تركه فارغاً نغير خاصية؟", a: ["التنسيق", "مطلوب (Required)", "مفهرس", "قناع الإدخال"], c: 1 }
+        ];
+
+        let currentIdx = 0;
+        let score = 0;
+
+        function startQuiz() {
+            document.getElementById('start-area').classList.add('hidden');
+            document.getElementById('quiz-area').classList.remove('hidden');
+            showQuestion();
+        }
+
+        function showQuestion() {
+            const qData = questions[currentIdx];
+            document.getElementById('q-counter').innerText = `سؤال ${currentIdx + 1} من 10`;
+            document.getElementById('q-text').innerText = qData.q;
+            
+            const optionsDiv = document.getElementById('options');
+            optionsDiv.innerHTML = ""; 
+
+            qData.a.forEach((opt, i) => {
+                const btn = document.createElement('button');
+                btn.className = "ans-btn";
+                btn.innerText = opt;
+                btn.onclick = () => checkAnswer(i);
+                optionsDiv.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(i) {
+            if (i === questions[currentIdx].c) {
+                score++;
+            }
+            currentIdx++;
+            if (currentIdx < questions.length) {
+                showQuestion();
+            } else {
+                showResult();
+            }
+        }
+
+        function showResult() {
+            document.getElementById('quiz-area').classList.add('hidden');
+            document.getElementById('result-area').classList.remove('hidden');
+            document.getElementById('score-text').innerText = `درجتك: ${score} من 10`;
+        }
+    </script>
+</body>
+</html>

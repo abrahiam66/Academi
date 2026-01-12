@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>اختبار Word</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; background-color: #f4f4f4; padding: 50px; }
+        .card { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); display: inline-block; width: 90%; max-width: 500px; }
+        .btn { background: #2b579a; color: white; padding: 15px 25px; border: none; border-radius: 5px; cursor: pointer; font-size: 18px; margin-top: 20px; text-decoration: none; display: inline-block; }
+        .ans-btn { display: block; width: 100%; padding: 10px; margin: 10px 0; background: #eee; border: 1px solid #ccc; cursor: pointer; text-align: right; font-size: 16px; border-radius: 5px; }
+        .ans-btn:hover { background: #ddd; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <div id="start-area">
+        <h1>مرحباً بك في اختبار Microsoft Word</h1>
+        <button class="btn" onclick="startQuiz()">ابدأ اختبار Word الآن</button>
+    </div>
+
+    <div id="quiz-area" class="card hidden">
+        <h3 id="q-counter">سؤال 1 من 10</h3>
+        <h2 id="q-text">السؤال هنا؟</h2>
+        <div id="options">
+            </div>
+    </div>
+
+    <div id="result-area" class="card hidden">
+        <h2>انتهى الاختبار</h2>
+        <h1 id="score-text">درجتك: 0 من 10</h1>
+        <button class="btn" onclick="location.reload()">إعادة الاختبار</button>
+    </div>
+
+    <script>
+        // مصفوفة أسئلة Word
+        const questions = [
+            { q: "لاختصار حفظ الملف نضغط؟", a: ["Ctrl + S", "Ctrl + P", "Ctrl + O", "Ctrl + N"], c: 0 },
+            { q: "لتوسيط النص في الصفحة نضغط؟", a: ["Ctrl + L", "Ctrl + R", "Ctrl + E", "Ctrl + J"], c: 2 },
+            { q: "امتداد ملفات Word الحديثة هو؟", a: [".docx", ".xlsx", ".pptx", ".txt"], c: 0 },
+            { q: "لإدراج جدول نذهب لتبويب؟", a: ["الصفحة الرئيسية", "إدراج", "تخطيط", "عرض"], c: 1 },
+            { q: "اختصار نسخ النص هو؟", a: ["Ctrl + X", "Ctrl + V", "Ctrl + C", "Ctrl + Z"], c: 2 },
+            { q: "اختصار لصق النص هو؟", a: ["Ctrl + V", "Ctrl + S", "Ctrl + P", "Ctrl + A"], c: 0 },
+            { q: "لجعل الخط سميك (Bold) نستخدم؟", a: ["Ctrl + B", "Ctrl + I", "Ctrl + U", "Ctrl + D"], c: 0 },
+            { q: "لفتح مستند جديد نستخدم؟", a: ["Ctrl + N", "Ctrl + M", "Ctrl + W", "Ctrl + Q"], c: 0 },
+            { q: "لتغيير حجم الخط نذهب لقائمة؟", a: ["Font", "View", "Insert", "Design"], c: 0 },
+            { q: "للانتقال لبداية السطر نضغط زر؟", a: ["Home", "End", "PageUp", "Insert"], c: 0 }
+        ];
+
+        let currentIdx = 0;
+        let score = 0;
+
+        function startQuiz() {
+            document.getElementById('start-area').classList.add('hidden');
+            document.getElementById('quiz-area').classList.remove('hidden');
+            showQuestion();
+        }
+
+        function showQuestion() {
+            const qData = questions[currentIdx];
+            document.getElementById('q-counter').innerText = `سؤال ${currentIdx + 1} من 10`;
+            document.getElementById('q-text').innerText = qData.q;
+            
+            const optionsDiv = document.getElementById('options');
+            optionsDiv.innerHTML = ""; // مسح الإجابات القديمة
+
+            qData.a.forEach((opt, i) => {
+                const btn = document.createElement('button');
+                btn.className = "ans-btn";
+                btn.innerText = opt;
+                btn.onclick = () => checkAnswer(i);
+                optionsDiv.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(i) {
+            if (i === questions[currentIdx].c) {
+                score++;
+            }
+            currentIdx++;
+            if (currentIdx < questions.length) {
+                showQuestion();
+            } else {
+                showResult();
+            }
+        }
+
+        function showResult() {
+            document.getElementById('quiz-area').classList.add('hidden');
+            document.getElementById('result-area').classList.remove('hidden');
+            document.getElementById('score-text').innerText = `درجتك: ${score} من 10`;
+        }
+    </script>
+
+
+
+
+
+
+
+
+
+
+
+</body>
+</html>

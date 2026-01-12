@@ -1,0 +1,191 @@
+/* Custom Styles */
+body {
+    font-family: 'Cairo', sans-serif;
+    direction: rtl; /* اتجاه الصفحة عربي */
+    text-align: right;
+}
+
+.navbar-brand {
+    letter-spacing: 1px;
+    font-size: 1.5rem;
+}
+
+.hero-section img {
+    transition: transform 0.3s ease-in-out;
+}
+
+.hero-section img:hover {
+    transform: translateY(-10px);
+}
+
+/* تعديل الاتجاه في حال اللغات المختلطة */
+.text-lg-end {
+    text-align: right !important;
+}
+
+/* لضمان ظهور الأيقونات بشكل جيد */
+.bi {
+    vertical-align: middle;
+}
+
+
+    .filter-card {
+        display: block; /* الحالة الافتراضية */
+        transition: all 0.4s ease-in-out;
+    }
+
+    .filter-card.hide {
+        display: none;
+        opacity: 0;
+        transform: scale(0.8);
+    }
+
+    .filter-card.show {
+        display: block;
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    .filter-buttons .btn.active {
+        background-color: #0d6efd !important;
+        color: white !important;
+        box-shadow: 0 4px 10px rgba(13, 110, 253, 0.3);
+    }
+
+    #ans-options .btn {
+        transition: 0.3s;
+        border: 2px solid #ddd;
+        border-radius: 10px;
+    }
+    #ans-options .btn:hover {
+        background-color: #0d6efd;
+        color: white;
+        border-color: #0d6efd;
+    }
+    .card { border-radius: 20px !important; }
+
+
+    body { background-color: #f4f7f6; font-family: 'Segoe UI', sans-serif; }
+        .hero-section { background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); color: white; padding: 60px 0; margin-bottom: 40px; border-bottom-left-radius: 50px; border-bottom-right-radius: 50px; }
+        .card-subject { border: none; border-radius: 20px; transition: all 0.3s ease; overflow: hidden; box-shadow: 0 10px 20px rgba(0,0,0,0.05); }
+        .card-subject:hover { transform: translateY(-10px); box-shadow: 0 15px 30px rgba(0,0,0,0.15); }
+        .btn-exam { border-radius: 10px; font-weight: bold; padding: 12px; font-size: 1.1rem; }
+        .icon-box { font-size: 3rem; margin-bottom: 15px; }
+
+
+
+
+
+
+
+        /* تنسيق الصورة بالكلاس mm */
+.mm {
+    width: 150px; /* حجم كبير للكمبيوتر */
+    height: 150px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid #0d6efd; /* إطار أزرق خفيف */
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* ضبط شكل الكارت */
+.card {
+    border-radius: 15px !important;
+    background: #ffffff;
+}
+
+/* التعديل المهم جداً للموبايل */
+@media (max-width: 768px) {
+    .mm {
+        width: 110px; /* حجم الصورة في الموبايل عشان يملوا الشاشة بالعرض */
+        height: 110px;
+        border-width: 2px;
+    }
+    
+    h6 {
+        font-size: 0.9rem; /* تصغير الخط شوية عشان يناسب الموبايل */
+    }
+
+    small {
+        font-size: 0.7rem;
+    }
+    
+    /* تقليل المسافات الجانبية في الموبايل */
+    .col-6 {
+        padding-left: 4px;
+        padding-right: 4px;
+    }
+}
+
+/* للشاشات الصغيرة جداً */
+@media (max-width: 370px) {
+    .mm {
+        width: 90px;
+        height: 90px;
+    }
+}
+
+
+
+/* الحالة الافتراضية للكارت (مخفي) */
+.filter-card {
+    display: none; 
+}
+
+/* الكلاس اللي بيظهر الكارت بأنيميشن */
+.filter-card.show {
+    display: block;
+    animation: fadeIn 0.5s ease forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+#filter-hint {
+    border: none;
+    background-color: rgba(13, 110, 253, 0.1);
+    color: #0d6efd;
+    font-weight: 600;
+    animation: pulse-hint 2s infinite;
+}
+
+@keyframes pulse-hint {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); box-shadow: 0 0 15px rgba(13, 110, 253, 0.2); }
+    100% { transform: scale(1); }
+}
+
+.stars {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: center;
+    gap: 10px;
+}
+.stars i {
+    font-size: 2rem;
+    color: #ccc;
+    cursor: pointer;
+    transition: 0.3s;
+}
+/* تأثير النجوم عند التحويم والضغط */
+.stars i:hover,
+.stars i:hover ~ i,
+.stars i.active,
+.stars i.active ~ i {
+    color: #ffc107;
+}
+
+.comment-item {
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    border-right: 5px solid #0d6efd;
+    animation: fadeIn 0.5s ease;
+}
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تسجيل الطلاب | المهندس إبراهيم محمد</title>
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #f2f2f2;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 500px;
+      margin: 60px auto;
+      background-color: #fff;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      text-align: center;
+      color: #007bff;
+      margin-bottom: 25px;
+      font-size: 1.8rem;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      color: #333;
+      font-weight: bold;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 1rem;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        margin: 30px 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+
+<header style="background-color: #007bff; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;">
+  <div style="color: white; font-size: 1.5rem; font-weight: bold;">أكاديمية المهندس إبراهيم محمد</div>
+  <nav style="display: flex; flex-wrap: wrap; gap: 15px; justify-content: center; margin-top: 10px;">
+    <a href="index.html" style="color: white; text-decoration: none; font-size: 1rem;">الرئيسية</a>
+    <a href="الكورسات .html" style="color: white; text-decoration: none; font-size: 1rem;">الكورسات</a>
+    <a href="brogect my/index.html" style="color: white; text-decoration: none; font-size: 1rem;">المعلمين</a>
+    <a href="تسجيل دخول الطلاب.html" style="color: white; text-decoration: none; font-size: 1rem;">تسجيل الدخول</a>
+  </nav>
+</header>
+
+
+
+
+
+
+
+  <div class="container">
+    <h2>📋 تسجيل طالب جديد</h2>
+    <form onsubmit="sendToWhatsApp(); return false;">
+      <label for="name">الاسم الكامل</label>
+      <input type="text" id="name" placeholder="اكتب اسمك بالكامل" required />
+
+      <label for="year">السنة الدراسية / الفرقة</label>
+      <input type="text" id="year" placeholder="مثلاً: ثانية ثانوي / أولى جامعة..." required />
+
+      <label for="course">اختر الكورس</label>
+      <select id="course" required>
+        <option value="">-- اختر الكورس --</option>
+        <option value="تصميم مواقع">💻 تصميم مواقع</option>
+        <option value="Microsoft Office">📂 Microsoft Office</option>
+        <option value="اكسيل متقدم">📊 Excel متقدم</option>
+        <option value="Word">📝 Word</option>
+        <option value="PowerPoint">🎞️ PowerPoint</option>
+        <option value="Access">🗃️ Access</option>
+      </select>
+
+      <button type="submit">🚀 سجّل الآن عبر واتساب</button>
+    </form>
+  </div>
+
+  <script>
+    function sendToWhatsApp() {
+      const name = document.getElementById("name").value;
+      const year = document.getElementById("year").value;
+      const course = document.getElementById("course").value;
+
+      const message = `👤 الاسم: ${name}%0A📚 السنة الدراسية: ${year}%0A🎓 الكورس المختار: ${course}`;
+      const whatsappLink = `https://wa.me/201227004788?text=${message}`;
+      window.open(whatsappLink, "_blank");
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>اختبار HTML5</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, sans-serif; text-align: center; background-color: #fef5f0; padding: 50px; }
+        .card { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); display: inline-block; width: 95%; max-width: 550px; border-top: 8px solid #e34f26; }
+        .btn-start { background: #e34f26; color: white; padding: 15px 40px; border: none; border-radius: 30px; cursor: pointer; font-size: 20px; font-weight: bold; transition: 0.3s; }
+        .btn-start:hover { background: #c03917; transform: scale(1.05); }
+        .ans-btn { display: block; width: 100%; padding: 12px; margin: 10px 0; background: #fff; border: 2px solid #e1e1e1; cursor: pointer; text-align: right; font-size: 17px; border-radius: 8px; transition: 0.2s; }
+        .ans-btn:hover { border-color: #e34f26; background-color: #fffaf9; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <div id="start-area">
+        <h1 style="color: #e34f26;">اختبار مهارات HTML5</h1>
+        <p>اختبر مهاراتك في بناء هيكل صفحات الويب والوسوم الأساسية</p>
+        <button class="btn-start" onclick="startQuiz()">ابدأ اختبار HTML الآن</button>
+    </div>
+
+    <div id="quiz-area" class="card hidden">
+        <div style="display: flex; justify-content: space-between; color: #666; font-weight: bold; margin-bottom: 10px;">
+            <span>مادة: HTML</span>
+            <span id="q-counter">سؤال 1 من 10</span>
+        </div>
+        <h3 id="q-text" style="color: #333; margin-bottom: 25px;">جاري تحميل السؤال...</h3>
+        <div id="options"></div>
+    </div>
+
+    <div id="result-area" class="card hidden">
+        <h2 style="color: #e34f26;">تم الانتهاء!</h2>
+        <h1 id="score-text" style="font-size: 48px; margin: 20px 0;">درجتك: 0 من 10</h1>
+        <button class="btn-start" onclick="location.reload()">إعادة الاختبار</button>
+    </div>
+
+    <script>
+        const questions = [
+            { q: "ما هو اختصار كلمة HTML؟", a: ["Hyperlinks and Text Markup Language", "Hyper Text Markup Language", "Home Tool Markup Language", "Hyper Tool Markup Language"], c: 1 },
+            { q: "ما هو الوسم الصحيح لأكبر عنوان في الصفحة؟", a: ["<heading>", "<h6>", "<head>", "<h1>"], c: 3 },
+            { q: "ما هو الوسم المستخدم لإدراج سطر جديد (Break)؟", a: ["<br>", "<lb>", "<break>", "<hr>"], c: 0 },
+            { q: "كيف يمكننا إنشاء رابط تشعبي (Hyperlink)؟", a: ["<link>", "<a>", "<href>", "<url>"], c: 1 },
+            { q: "ما هو الوسم المستخدم لإدراج صورة في الصفحة؟", a: ["<image>", "<pic>", "<img>", "<src>"], c: 2 },
+            { q: "ما هي الخاصية المستخدمة لتحديد مسار الصورة؟", a: ["href", "src", "alt", "link"], c: 1 },
+            { q: "أين نضع الوسوم الخاصة بالمعلومات الوصفية (Metadata) والعنوان؟", a: ["<body>", "<footer>", "<head>", "<div>"], c: 2 },
+            { q: "ما هو الوسم الصحيح لإنشاء قائمة نقطية (Unordered List)؟", a: ["<ol>", "<ul>", "<li>", "<list>"], c: 1 },
+            { q: "ما هو الوسم المستخدم لإنشاء حقل إدخال نصي في نموذج؟", a: ["<input type='text'>", "<textfield>", "<text>", "<input type='box'>"], c: 0 },
+            { q: "أي من هذه الوسوم يستخدم لتمثيل هيكل الجدول؟", a: ["<table>", "<grid>", "<tab>", "<tr>"], c: 0 }
+        ];
+
+        let currentIdx = 0;
+        let score = 0;
+
+        function startQuiz() {
+            document.getElementById('start-area').classList.add('hidden');
+            document.getElementById('quiz-area').classList.remove('hidden');
+            showQuestion();
+        }
+
+        function showQuestion() {
+            const qData = questions[currentIdx];
+            document.getElementById('q-counter').innerText = `سؤال ${currentIdx + 1} من 10`;
+            document.getElementById('q-text').innerText = qData.q;
+            
+            const optionsDiv = document.getElementById('options');
+            optionsDiv.innerHTML = ""; 
+
+            qData.a.forEach((opt, i) => {
+                const btn = document.createElement('button');
+                btn.className = "ans-btn";
+                btn.innerText = opt;
+                btn.onclick = () => checkAnswer(i);
+                optionsDiv.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(i) {
+            if (i === questions[currentIdx].c) {
+                score++;
+            }
+            currentIdx++;
+            if (currentIdx < questions.length) {
+                showQuestion();
+            } else {
+                showResult();
+            }
+        }
+
+        function showResult() {
+            document.getElementById('quiz-area').classList.add('hidden');
+            document.getElementById('result-area').classList.remove('hidden');
+            document.getElementById('score-text').innerText = `درجتك: ${score} من 10`;
+        }
+    </script>
+</body>
+</html>

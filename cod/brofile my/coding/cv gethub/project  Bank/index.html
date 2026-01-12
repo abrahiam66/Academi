@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بنك مصر | الرئيسية</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+<style>* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Cairo', sans-serif;
+}
+
+body {
+  background-color: #f9f9f9;
+  color: #222;
+  line-height: 1.6;
+}
+
+header {
+  background-color: #800000; /* أحمر غامق */
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  padding: 15px 30px;
+  align-items: center;
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: bold;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+nav a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.hero {
+  background: linear-gradient(to left, #800000, #a52a2a);
+  color: #fff;
+  padding: 80px 20px;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 40px;
+  margin-bottom: 10px;
+}
+
+.hero .btn {
+  display: inline-block;
+  margin-top: 20px;
+  background: #FFD700; /* ذهبي */
+  padding: 10px 20px;
+  border-radius: 5px;
+  color: #000;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.services {
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.services h2 {
+  font-size: 32px;
+  margin-bottom: 30px;
+  color: #800000;
+}
+
+.cards {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 30px;
+}
+
+.card {
+  background: #fff;
+  padding: 30px;
+  border-radius: 10px;
+  width: 250px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.card i {
+  font-size: 30px;
+  color: #800000;
+  margin-bottom: 15px;
+}
+
+footer {
+  background-color: #800000;
+  color: #fff;
+  text-align: center;
+  padding: 15px;
+  margin-top: 40px;
+}
+
+.btn {
+  display: inline-block;
+  margin-top: 10px;
+  background: #FFD700;
+  padding: 8px 16px;
+  border-radius: 5px;
+  color: #000;
+  font-weight: bold;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background: #e6b800;
+}
+
+</style>
+
+</head>
+<body>
+  <!-- ✅ الهيدر -->
+  <header>
+    <div class="logo">بنك مصر</div>
+    <nav>
+      <ul>
+        <li><a href="#">الرئيسية</a></li>
+        <li><a href="#">عن البنك</a></li>
+        <li><a href="#">الخدمات</a></li>
+        <li><a href="#">العملاء</a></li>
+        <li><a href="#"> </a></li>
+        <li><a href="add .html">حجز فيذا</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ✅ بانر ترحيبي -->
+  <section class="hero">
+    <div class="hero-text">
+      <h1>مرحباً بك في بنك مصر</h1>
+      <p>معاً نحو مستقبل مصرفي آمن ومتطور</p>
+      <a href="open.html" class="btn">افتح حساب الآن</a>
+    </div>
+  </section>
+
+  <!-- ✅ قسم الخدمات --><section class="services">
+  <h2>خدماتنا</h2>
+  <div class="cards">
+    <div class="card">
+      <i class="fas fa-sign-in-alt"></i>
+      <h3>تسجيل الدخول</h3>
+      <p>ادخل إلى حسابك البنكي بسهولة وأمان.</p>
+      <a href="login.html" class="btn">ادخل الآن</a>
+    </div>
+    <div class="card">
+      <i class="fas fa-tachometer-alt"></i>
+      <h3>لوحة التحكم</h3>
+      <p>استعرض حساباتك ورصيدك في لمحة.</p>
+      <a href="dashboard.html" class="btn">اذهب للوحة</a>
+    </div>
+    <div class="card">
+      <i class="fas fa-folder-open"></i>
+      <h3>تفاصيل الحسابات</h3>
+      <p>شاهد جميع حساباتك البنكية.</p>
+      <a href="acount.html" class="btn">عرض الحسابات</a>
+    </div>
+    <div class="card">
+      <i class="fas fa-exchange-alt"></i>
+      <h3>الإعدادات والتحويل</h3>
+      <p>غيّر بياناتك وحوّل الأموال بسهولة.</p>
+      <a href="seteng.html" class="btn">تعديل وتحويل</a>
+    </div>
+    <div class="card">
+      <i class="fas fa-user-plus"></i>
+      <h3>إضافة عميل جديد</h3>
+      <p>سجّل عميل جديد واطبع له بطاقة بنكية وهمية.</p>
+      <a href="add .html" class="btn">أضف عميل</a>
+    </div>
+  </div>
+</section>
+
+
+  <!-- ✅ الفوتر -->
+  <footer>
+    <p>جميع الحقوق محفوظة &copy; بنك مصر 2025</p>
+  </footer>
+
+
+  <script>
+alert("مرحبا بكم ف بنك مصر ")
+
+
+  </script>
+</body>
+</html>

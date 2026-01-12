@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>إضافة عميل | بنك مصر</title>
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #f9f9f9;
+      padding: 30px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #800000;
+      margin-bottom: 30px;
+    }
+
+    form {
+      max-width: 600px;
+      margin: auto;
+      background: #fff;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: bold;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+
+    button {
+      background-color: #800000;
+      color: white;
+      padding: 12px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      width: 100%;
+      font-size: 16px;
+    }
+
+    .card {
+      display: none;
+      max-width: 400px;
+      margin: 30px auto;
+      background: linear-gradient(to left, #800000, #a52a2a);
+      color: white;
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.2);
+      position: relative;
+    }
+
+    .card h2 {
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      margin: 5px 0;
+    }
+
+    .visa-chip {
+      width: 50px;
+      margin-bottom: 15px;
+    }
+
+    .bank-name {
+      position: absolute;
+      bottom: 15px;
+      right: 15px;
+      font-weight: bold;
+      font-size: 18px;
+      color: #FFD700;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>إضافة عميل جديد</h1>
+
+  <form id="clientForm">
+    <label>الاسم الكامل</label>
+    <input type="text" id="name" required>
+
+    <label>رقم البطاقة</label>
+    <input type="text" id="idNumber" required>
+
+    <label>رقم الحساب</label>
+    <input type="text" id="account" required>
+
+    <button type="submit">إضافة العميل</button>
+  </form>
+
+  <!-- فيزا وهمية -->
+  <div class="card" id="visaCard">
+    <img src="https://img.icons8.com/color/48/000000/sim-card-chip.png" class="visa-chip" alt="chip">
+    <h2 id="clientName">اسم العميل</h2>
+    <p>رقم الحساب: <span id="clientAccount">00000000</span></p>
+    <p>رقم البطاقة: <span id="clientID">00000000</span></p>
+    <div class="bank-name">بنك مصر</div>
+  </div>
+
+  <script>
+    document.getElementById("clientForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const name = document.getElementById("name").value;
+      const id = document.getElementById("idNumber").value;
+      const acc = document.getElementById("account").value;
+
+      document.getElementById("clientName").textContent = name;
+      document.getElementById("clientID").textContent = id;
+      document.getElementById("clientAccount").textContent = acc;
+
+      document.getElementById("visaCard").style.display = "block";
+    });
+  </script>
+
+</body>
+</html>

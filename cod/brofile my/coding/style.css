@@ -1,0 +1,349 @@
+:root {
+    --gold: #d4af37;
+    --dark-bg: #0a0a0a;
+    --glass-bg: rgba(255, 255, 255, 0.05);
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+}
+
+.gold-text { color: var(--gold); }
+
+/* Custom Navbar */
+.custom-nav {
+    padding: 20px 0;
+    transition: 0.5s;
+    background: transparent;
+}
+.custom-nav.scrolled {
+    background: rgba(0, 0, 0, 0.95);
+    padding: 10px 0;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+}
+
+/* Hero Section */
+.hero-wrap {
+    min-height: 100vh;
+    background: radial-gradient(circle at center, #1a1a1a 0%, #000 100%);
+}
+.profile-img-container img {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    border: 5px solid var(--gold);
+    box-shadow: 0 0 30px var(--gold);
+    object-fit: cover;
+}
+
+/* Skill Cards */
+.skill-card {
+    background: var(--glass-bg);
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    padding: 30px 15px;
+    border-radius: 20px;
+    text-align: center;
+    transition: 0.4s;
+}
+.skill-card:hover {
+    background: rgba(212, 175, 55, 0.1);
+    transform: translateY(-10px);
+    border-color: var(--gold);
+}
+.skill-card i {
+    font-size: 3rem;
+    color: var(--gold);
+    margin-bottom: 15px;
+}
+
+/* Project Cards */
+.project-card {
+    position: relative;
+    border-radius: 15px;
+    overflow: hidden;
+    cursor: pointer;
+}
+.project-overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.8);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: 0.5s;
+}
+.project-card:hover .project-overlay {
+    opacity: 1;
+}
+
+/* Buttons */
+.btn-gold {
+    background: var(--gold);
+    color: #000;
+    font-weight: bold;
+    border-radius: 30px;
+}
+.btn-outline-gold {
+    border: 2px solid var(--gold);
+    color: var(--gold);
+    border-radius: 30px;
+}
+
+/* Contact Section Styles */
+.icon-box {
+    width: 50px;
+    height: 50px;
+    background: rgba(108, 92, 231, 0.1);
+    color: var(--main-purple);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    font-size: 1.2rem;
+}
+
+.custom-input {
+    border: 1px solid rgba(108, 92, 231, 0.1);
+    padding: 12px;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.custom-input:focus {
+    border-color: var(--main-purple);
+    box-shadow: 0 0 10px rgba(108, 92, 231, 0.1);
+    outline: none;
+}
+
+.social-btn {
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--main-purple);
+    color: var(--main-purple);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.social-btn:hover {
+    background: var(--main-purple);
+    color: white;
+    transform: rotate(360deg);
+}
+
+.contact-info-wrap {
+    height: 100%;
+}
+
+/* Contact Section Styles */
+.icon-box {
+    width: 50px;
+    height: 50px;
+    background: rgba(108, 92, 231, 0.1);
+    color: var(--main-purple);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    font-size: 1.2rem;
+}
+
+.custom-input {
+    border: 1px solid rgba(108, 92, 231, 0.1);
+    padding: 12px;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.custom-input:focus {
+    border-color: var(--main-purple);
+    box-shadow: 0 0 10px rgba(108, 92, 231, 0.1);
+    outline: none;
+}
+
+.social-btn {
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--main-purple);
+    color: var(--main-purple);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.social-btn:hover {
+    background: var(--main-purple);
+    color: rgb(250, 247, 247);
+    transform: rotate(360deg);
+}
+
+.contact-info-wrap {
+    height: 100%;
+}
+
+/* Contact Section Main Settings */
+.contact-section {
+    background-color: #2b2b2b; /* رمادي غامق */
+}
+
+.gold-text {
+    color: gold;
+    text-shadow: 0 0 5px rgba(255, 215, 0, 0.3);
+}
+
+.subtitle {
+    color: #cccccc; /* رمادي فاتح للنصوص الفرعية */
+}
+
+/* الكروت الرمادية مع هامش ذهبي */
+.contact-card {
+    background: #333333; /* رمادي أفتح قليلاً من الخلفية */
+    border: 1px solid rgba(255, 215, 0, 0.4); /* هامش ذهبي */
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    transition: 0.3s;
+}
+
+.contact-card:hover {
+    border-color: gold; /* الهامش ينور ذهبي صريح عند الوقوف عليه */
+    transform: translateY(-5px);
+}
+
+/* دوائر الأيقونات */
+.icon-circle {
+    width: 50px;
+    height: 50px;
+    background: #2b2b2b;
+    border: 1px solid gold;
+    color: gold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 1.2rem;
+}
+
+/* تصميم الـ Inputs */
+.gold-input {
+    background-color: #2b2b2b !important;
+    border: 1px solid #444 !important;
+    color: white !important;
+    border-radius: 10px;
+    padding: 12px;
+}
+
+.gold-input:focus {
+    border-color: gold !important;
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.2) !important;
+    outline: none;
+}
+
+/* زر الإرسال */
+.btn-submit-gold {
+    background: gold;
+    color: #000;
+    font-weight: bold;
+    border-radius: 10px;
+    border: none;
+    transition: 0.3s;
+}
+
+.btn-submit-gold:hover {
+    background: #e6c200;
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.4);
+    transform: scale(1.01);
+}
+
+/* أزرار السوشيال ميديا */
+.gold-social-btn {
+    width: 45px;
+    height: 45px;
+    border: 1px solid gold;
+    color: gold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.gold-social-btn:hover {
+    background: gold;
+    color: #000;
+}
+
+/* Footer Styles */
+.main-footer {
+    background-color: #1a1a1a; /* رمادي أغمق من السكشن اللي قبله عشان التباين */
+    border-top: 2px solid gold; /* هامش ذهبي من الأعلى */
+    color: #fff;
+}
+
+.footer-logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.white-text { color: #fff; }
+
+.gold-text {
+    color: gold;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+}
+
+.footer-nav li a {
+    color: #bbb;
+    text-decoration: none;
+    transition: 0.3s;
+    font-size: 0.9rem;
+}
+
+.footer-nav li a:hover {
+    color: gold;
+}
+
+.footer-socials a {
+    color: gold;
+    font-size: 1.3rem;
+    margin-left: 15px;
+    transition: 0.3s;
+}
+
+.footer-socials a:hover {
+    transform: translateY(-3px);
+    color: #fff;
+    text-shadow: 0 0 10px gold;
+}
+
+.gold-divider {
+    background-color: gold;
+    height: 1px;
+    opacity: 0.3;
+}
+
+.copyright-text {
+    font-size: 0.85rem;
+    color: #888;
+}
+
+/* Responsive adjust */
+@media (max-width: 768px) {
+    .footer-nav {
+        margin: 20px 0;
+    }
+    .footer-socials a {
+        margin: 0 10px;
+    }
+}

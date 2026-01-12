@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>منصة تعليمية</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  font-family: Tahoma;
+  background: #f4f4f4;
+}
+
+.sidebar {
+  width: 240px;
+  background: #111;
+  color: #fff;
+  min-height: 100vh;
+  padding: 20px;
+  position: fixed;
+}
+
+.sidebar h4 {
+  color: #d4af37;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.sidebar button {
+  width: 100%;
+  margin-bottom: 10px;
+  background: #222;
+  color: #fff;
+  border: none;
+  padding: 10px;
+  border-radius: 8px;
+}
+
+.sidebar button:hover {
+  background: #d4af37;
+  color: #000;
+}
+
+.content {
+  margin-right: 240px;
+  padding: 30px;
+}
+
+.page {
+  display: none;
+}
+
+.page.active {
+  display: block;
+}
+
+.card {
+  border-radius: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <h4>🎓 Edu Platform</h4>
+  <button onclick="showPage('home')">🏠 الرئيسية</button>
+  <button onclick="showPage('login')">🔐 تسجيل الدخول</button>
+  <button onclick="showPage('courses')">📚 الكورسات</button>
+  <button onclick="showPage('exam')">📝 الامتحانات</button>
+  <button onclick="showPage('files')">📄 الملفات</button>
+  <button onclick="showPage('dashboard')">📊 لوحة التحكم</button>
+</div>
+
+<!-- CONTENT -->
+<div class="content">
+
+  <!-- HOME -->
+  <div id="home" class="page active">
+    <div class="card p-4">
+      <h3>منصة تعليمية متكاملة</h3>
+      <p>
+        منصّة احترافية لإدارة الكورسات، الامتحانات، الملفات،  
+        وتقييم الطلاب مع لوحة تحكم كاملة للمعلم.
+      </p>
+    </div>
+  </div>
+
+  <!-- LOGIN -->
+  <div id="login" class="page">
+    <div class="card p-4 col-md-5">
+      <h4>تسجيل الدخول</h4>
+      <select class="form-select mb-2">
+        <option>طالب</option>
+        <option>معلم</option>
+      </select>
+      <input type="text" class="form-control mb-2" placeholder="اسم المستخدم">
+      <input type="password" class="form-control mb-2" placeholder="كلمة المرور">
+      <button class="btn btn-dark w-100">دخول</button>
+    </div>
+  </div>
+
+  <!-- COURSES -->
+  <div id="courses" class="page">
+    <h4>📚 الكورسات</h4>
+    <div class="row g-3">
+      <div class="col-md-4">
+        <div class="card p-3">
+          <h5>HTML & CSS</h5>
+          <p>تصميم مواقع من الصفر</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card p-3">
+          <h5>JavaScript</h5>
+          <p>برمجة تفاعلية</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EXAM -->
+  <div id="exam" class="page">
+    <div class="card p-4 col-md-6">
+      <h4>📝 امتحان</h4>
+      <p>JavaScript تُستخدم في:</p>
+      <button class="btn btn-outline-dark mb-2" onclick="grade(true)">برمجة الويب</button>
+      <button class="btn btn-outline-dark mb-2" onclick="grade(false)">التصميم</button>
+      <h5 id="result"></h5>
+    </div>
+  </div>
+
+  <!-- FILES -->
+  <div id="files" class="page">
+    <h4>📄 ملفات PDF</h4>
+    <ul class="list-group col-md-6">
+      <li class="list-group-item">HTML Basics.pdf</li>
+      <li class="list-group-item">JavaScript Guide.pdf</li>
+    </ul>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div id="dashboard" class="page">
+    <h4>📊 لوحة التحكم</h4>
+    <div class="row g-3">
+      <div class="col-md-3">
+        <div class="card p-3 text-center">
+          <h5>الطلاب</h5>
+          <strong>120</strong>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card p-3 text-center">
+          <h5>الكورسات</h5>
+          <strong>6</strong>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card p-3 text-center">
+          <h5>الامتحانات</h5>
+          <strong>10</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function grade(correct) {
+  let r = document.getElementById("result");
+  if (correct) {
+    r.innerHTML = "✅ ناجح – تقييم ممتاز";
+    r.style.color = "green";
+  } else {
+    r.innerHTML = "❌ إجابة خاطئة";
+    r.style.color = "red";
+  }
+}
+</script>
+
+</body>
+</html>
